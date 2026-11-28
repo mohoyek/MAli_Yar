@@ -11,6 +11,7 @@ import { CheckDueCalculator } from "@/components/site/check-due";
 import { IntacodeView } from "@/components/site/intacode";
 import { DeclarationForm } from "@/components/site/declaration";
 import { LawsView } from "@/components/site/laws-view";
+import { AccessibilityWidget } from "@/components/site/accessibility-widget";
 
 type View = "home" | Tool;
 
@@ -77,6 +78,7 @@ export default function Page() {
       </main>
       <Footer />
       <FloatingButtons />
+      <AccessibilityWidget />
     </div>
   );
 }

@@ -153,7 +153,7 @@ export function FloatingButtons() {
       {showTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 left-5 z-50 grid place-items-center h-11 w-11 rounded-full bg-stone-900 text-white shadow-lg hover:bg-stone-800 transition-colors"
+          className="fixed bottom-[5.5rem] left-5 z-50 grid place-items-center h-11 w-11 rounded-full bg-stone-900 text-white shadow-lg hover:bg-stone-800 transition-colors"
           aria-label="بازگشت به بالا"
         >
           <ArrowUp className="h-5 w-5" />

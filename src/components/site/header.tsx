@@ -2,7 +2,6 @@
 
 import { Scale, ChevronLeft, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SettingsPanel } from "@/components/site/settings-panel";
 
 const NAV: { label: string; section?: string }[] = [
   { label: "خانه", section: undefined },
@@ -48,7 +47,6 @@ export function Header({ onHome }: { onHome: (section?: string) => void }) {
           </nav>
 
           <div className="flex items-center gap-3 mr-auto">
-            <SettingsPanel />
             <a
               href="tel:02100000000"
               className="hidden sm:flex items-center gap-2 group"

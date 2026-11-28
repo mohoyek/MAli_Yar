@@ -379,3 +379,52 @@ input, textarea, select, table, td, th, tr, thead, tbody {
   transition-duration: 200ms;
   transition-timing-function: ease;
 }
+
+/* ========================================================================== */
+/*  تنظیمات دسترسی‌پذیری (منو دستیابی)                                          */
+/* ========================================================================== */
+
+/* --- پیوندهای برجسته: زیرخط‌دار کردن همه‌ی لینک‌ها --- */
+html[data-links="on"] a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+}
+html[data-links="on"] a:hover {
+  text-decoration-color: var(--color-teal-600, #0d9488) !important;
+}
+
+/* --- فاصله متن: letter-spacing و word-spacing بیشتر --- */
+html[data-spacing="wide"] body {
+  letter-spacing: 0.05em;
+  word-spacing: 0.18em;
+}
+html[data-spacing="wide"] h1,
+html[data-spacing="wide"] h2,
+html[data-spacing="wide"] h3 {
+  letter-spacing: 0.02em;
+}
+
+/* --- ارتفاع خط: line-height بیشتر برای خوانایی --- */
+html[data-lineheight="loose"] body {
+  line-height: 2;
+}
+html[data-lineheight="loose"] p,
+html[data-lineheight="loose"] li,
+html[data-lineheight="loose"] td,
+html[data-lineheight="loose"] th {
+  line-height: 2;
+}
+
+/* --- مکان نمای بزرگ: جایگزینی cursor با فلش SVG بزرگ --- */
+html[data-cursor="big"] body,
+html[data-cursor="big"] a,
+html[data-cursor="big"] button,
+html[data-cursor="big"] [role="button"],
+html[data-cursor="big"] label,
+html[data-cursor="big"] summary,
+html[data-cursor="big"] input,
+html[data-cursor="big"] select,
+html[data-cursor="big"] textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M7 3 L7 32 L14 25 L19 36 L24 34 L19 23 L28 23 Z' fill='%231c1917' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+}

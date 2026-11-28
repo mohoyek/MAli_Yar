@@ -16,6 +16,11 @@ export type ThemeSettings = {
   accent: AccentColor;
   font: FontFamily;
   scale: FontScale;
+  // --- تنظیمات دسترسی‌پذیری ---
+  highlightLinks: boolean; // پیوندهای برجسته (underline)
+  textSpacing: boolean; // فاصله متن (letter/word spacing)
+  lineHeight: boolean; // ارتفاع خط بیشتر
+  bigCursor: boolean; // مکان نمای بزرگ
 };
 
 const DEFAULT_SETTINGS: ThemeSettings = {
@@ -23,6 +28,10 @@ const DEFAULT_SETTINGS: ThemeSettings = {
   accent: "teal",
   font: "vazirmatn",
   scale: "md",
+  highlightLinks: false,
+  textSpacing: false,
+  lineHeight: false,
+  bigCursor: false,
 };
 
 const STORAGE_KEY = "amintaraz-theme";
@@ -68,6 +77,11 @@ function applySettings(s: ThemeSettings) {
   root.setAttribute("data-font", s.font);
   // Scale
   root.setAttribute("data-scale", s.scale);
+  // Accessibility toggles
+  root.setAttribute("data-links", s.highlightLinks ? "on" : "off");
+  root.setAttribute("data-spacing", s.textSpacing ? "wide" : "normal");
+  root.setAttribute("data-lineheight", s.lineHeight ? "loose" : "normal");
+  root.setAttribute("data-cursor", s.bigCursor ? "big" : "normal");
 }
 
 /* -------------------------------------------------------------------------- */

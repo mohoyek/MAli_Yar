@@ -48,10 +48,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body
-        className={`${vazirmatn.variable} ${markazi.variable} ${noto.variable} font-sans antialiased bg-[#F8FAFC] text-[#0F172A]`}
-      >
+    <html
+      lang="fa"
+      dir="rtl"
+      suppressHydrationWarning
+      className={`${vazirmatn.variable} ${markazi.variable} ${noto.variable}`}
+    >
+      <body className="antialiased bg-[#F8FAFC] text-[#0F172A]">
         <ThemeProvider>
           {children}
           <Toaster />

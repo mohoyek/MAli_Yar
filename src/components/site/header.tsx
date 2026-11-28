@@ -1,6 +1,6 @@
 "use client";
 
-import { Landmark, ChevronLeft, Phone } from "lucide-react";
+import { Scale, ChevronLeft, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsPanel } from "@/components/site/settings-panel";
 
@@ -21,14 +21,14 @@ export function Header({ onHome }: { onHome: (section?: string) => void }) {
           <button
             onClick={() => onHome()}
             className="flex items-center gap-2.5 shrink-0"
-            aria-label="مالی‌یار — خانه"
+            aria-label="امین تراز حساب — خانه"
           >
-            {/* Logo: stacked geometric mark instead of single letter */}
+            {/* Logo: تراز (Scale) — نشانه‌ی بصری برند امین تراز حساب */}
             <span className="grid place-items-center h-10 w-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 text-white shadow-sm">
-              <Landmark className="h-5 w-5" />
+              <Scale className="h-5 w-5" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-base font-extrabold text-stone-900">مالی‌یار</span>
+              <span className="text-base font-extrabold text-stone-900">امین تراز حساب</span>
               <span className="text-[9px] text-stone-500 tracking-wide mt-0.5">
                 مشاوره مالیاتی و حسابداری
               </span>

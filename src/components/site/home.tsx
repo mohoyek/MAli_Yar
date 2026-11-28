@@ -171,7 +171,7 @@ const aboutStats = [
 
 const contactInfo = [
   { icon: Phone, label: "تلفن", value: "۰۲۱-۰۰۰۰۰۰۰۰", dir: "ltr" },
-  { icon: Mail, label: "ایمیل", value: "info@maliyar.example", dir: "ltr" },
+  { icon: Mail, label: "ایمیل", value: "info@amintaraz.ir", dir: "ltr" },
   { icon: MapPin, label: "آدرس", value: "تهران – بلوار اصلی، پلاک ۱۲۳", dir: "rtl" },
   { icon: Clock, label: "ساعات کاری", value: "شنبه تا چهارشنبه، ۸ تا ۱۷:۳۰", dir: "rtl" },
 ];
@@ -182,7 +182,7 @@ const faqItems = [
     a: "از فرم تماس همین صفحه یا شماره تلفن شرکت استفاده کنید؛ کارشناسان ما پس از بررسی اولیه، جلسه مشاوره (حضوری یا آنلاین) هماهنگ می‌کنند.",
   },
   {
-    q: "خدمات مالی‌یار برای چه کسب‌وکارهایی مناسب است؟",
+    q: "خدمات امین تراز حساب برای چه کسب‌وکارهایی مناسب است؟",
     a: "خدمات ما برای اشخاص حقیقی و حقوقی، مشاغل اصناف، شرکت‌های خدماتی و تولیدی و کسب‌وکارهای آنلاین طراحی شده است؛ از حسابداری ماهانه تا دفاع در کمیسیون مالیاتی.",
   },
   {
@@ -234,7 +234,7 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
               </h1>
               <p className="mt-5 text-stone-600 text-sm md:text-base leading-8 max-w-xl">
                 از حسابداری ماهانه و اظهارنامه عملکرد تا دفاع در کمیسیون‌های رسیدگی،
-                تیم مالی‌یار کنار کسب‌وکار شماست. ابزارهای رایگان زیر هم کمک
+                تیم امین تراز حساب کنار کسب‌وکار شماست. ابزارهای رایگان زیر هم کمک
                 می‌کنند قبل از مراجعه، ارقام را خودتان برآورد کنید.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -382,12 +382,12 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
       </Section>
 
       {/* About */}
-      <Section id="about" title="درباره مالی‌یار" subtitle="">
+      <Section id="about" title="درباره امین تراز حساب" subtitle="">
         <div className="bg-white rounded-2xl border border-stone-200 p-6 md:p-10">
           <div className="grid md:grid-cols-[1.5fr_1fr] gap-8 items-center">
             <div>
               <p className="text-stone-600 text-sm md:text-base leading-8">
-                مالی‌یار یک شرکت حسابداری و مالیاتی است که از سال‌ها پیش، خدماتی
+                امین تراز حساب یک شرکت حسابداری و مالیاتی است که از سال‌ها پیش، خدماتی
                 شامل حسابداری ماهانه، اظهارنامه عملکرد، مالیات بر ارزش افزوده،
                 مفاصاحساب بیمه و دفاع در کمیسیون‌های مالیاتی ارائه می‌کند. رویکرد
                 ما ترکیب دانش تخصصی با ابزارهای کاربردی است تا کسب‌وکارها هم

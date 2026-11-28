@@ -54,13 +54,13 @@ const footerCols = [
   {
     title: "خدمات و پشتیبانی",
     links: [
-      "هوش مصنوعی مالی‌یار",
+      "هوش مصنوعی امین تراز",
       "اشتراک مالی‌پلاس",
       "خدمات مالیاتی",
       "مشاوره مالیاتی",
       "وکیل مالیاتی",
       "دادرسی مالیاتی",
-      "درباره مالی‌یار",
+      "درباره امین تراز حساب",
       "پشتیبانی",
     ],
   },
@@ -69,7 +69,7 @@ const footerCols = [
 export function Footer() {
   const items = [
     { label: "آدرس", value: "تهران – بلوار اصلی، پلاک ۱۲۳ – جهت حضور فقط با هماهنگی قبلی" },
-    { label: "ایمیل", value: "info@maliyar.example" },
+    { label: "ایمیل", value: "info@amintaraz.ir" },
     { label: "تماس", value: "۰۲۱-۰۰۰۰۰۰۰۰" },
     { label: "ساعات کاری", value: "۸ صبح الی ۱۷:۳۰" },
   ];
@@ -109,24 +109,27 @@ export function Footer() {
           ))}
 
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <h3 className="text-white font-bold text-sm mb-3">درباره مالی‌یار</h3>
+            <h3 className="text-white font-bold text-sm mb-3">درباره امین تراز حساب</h3>
             <p className="text-xs text-stone-400 leading-7">
-              مالی‌یار مرجعی کاربردی در حوزه مالیات و حسابداری برای فارسی‌زبانان
+              امین تراز حساب مرجعی کاربردی در حوزه مالیات و حسابداری برای فارسی‌زبانان
               است؛ مجموعه‌ای که دانش تخصصی را به راهکارهای عملی و قابل استفاده
               تبدیل می‌کند.
+            </p>
+            <p className="mt-3 text-[10px] text-stone-500" dir="ltr">
+              amintaraz.ir
             </p>
           </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-stone-500 text-center md:text-right">
-            تمامی حقوق مادی و معنوی این وبسایت متعلق به مالی‌یار می‌باشد.
+            © {new Date().getFullYear()} امین تراز حساب — تمامی حقوق مادی و معنوی محفوظ است.
           </p>
           <div className="flex items-center gap-4 text-xs">
-            <a href="#" className="text-stone-400 hover:text-teal-600 underline">
+            <a href="#" className="text-stone-400 hover:text-teal-400 underline">
               قوانین و مقررات
             </a>
-            <a href="#" className="text-stone-400 hover:text-teal-600 underline">
+            <a href="#" className="text-stone-400 hover:text-teal-400 underline">
               تازه‌های سایت
             </a>
           </div>

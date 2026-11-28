@@ -25,7 +25,7 @@ const DEFAULT_SETTINGS: ThemeSettings = {
   scale: "md",
 };
 
-const STORAGE_KEY = "maliyar-theme";
+const STORAGE_KEY = "amintaraz-theme";
 
 /* -------------------------------------------------------------------------- */
 /*  خواندن/نوشتن تنظیمات از localStorage                                       */

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- Scale/تراز icon symbolizing balance/accounting -->
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- central post -->
+    <line x1="32" y1="14" x2="32" y2="48"/>
+    <!-- top horizontal beam -->
+    <line x1="14" y1="22" x2="50" y2="22"/>
+    <!-- left pan strings -->
+    <line x1="14" y1="22" x2="10" y2="34"/>
+    <line x1="14" y1="22" x2="18" y2="34"/>
+    <!-- left pan -->
+    <path d="M9 34 H19 A5 5 0 0 1 14 39 A5 5 0 0 1 9 34 Z" fill="#ffffff" stroke="none"/>
+    <!-- right pan strings -->
+    <line x1="50" y1="22" x2="46" y2="34"/>
+    <line x1="50" y1="22" x2="54" y2="34"/>
+    <!-- right pan -->
+    <path d="M45 34 H55 A5 5 0 0 1 50 39 A5 5 0 0 1 45 34 Z" fill="#ffffff" stroke="none"/>
+    <!-- base -->
+    <line x1="22" y1="50" x2="42" y2="50"/>
+  </g>
+</svg>

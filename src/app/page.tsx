@@ -10,6 +10,7 @@ import { PayrollCalculator } from "@/components/site/payroll";
 import { CheckDueCalculator } from "@/components/site/check-due";
 import { IntacodeView } from "@/components/site/intacode";
 import { DeclarationForm } from "@/components/site/declaration";
+import { LawsView } from "@/components/site/laws-view";
 
 type View = "home" | Tool;
 
@@ -20,6 +21,7 @@ const TOOL_LABEL: Record<Tool, string> = {
   "check-due": "راس‌گیری چک",
   intacode: "جدول اینتاکد و ضرایب سود فعالیت",
   declaration: "شبیه‌ساز اظهارنامه عملکرد و ارزش افزوده",
+  laws: "قوانین، کدها و ارقام",
 };
 
 export default function Page() {
@@ -36,8 +38,12 @@ export default function Page() {
     }, 60);
   }
 
-  function openTool(t: Tool) {
+  const [lawsSection, setLawsSection] = useState<string>("tax-laws");
+
+  function openTool(t: Tool, section?: string) {
     setView(t);
+    if (t === "laws" && section) setLawsSection(section);
+    else if (t === "laws") setLawsSection("tax-laws");
     window.scrollTo({ top: 0 });
   }
 
@@ -62,6 +68,12 @@ export default function Page() {
         {view === "check-due" && <CheckDueCalculator onGoHome={() => goHome()} />}
         {view === "intacode" && <IntacodeView onGoHome={() => goHome()} />}
         {view === "declaration" && <DeclarationForm onGoHome={() => goHome()} />}
+        {view === "laws" && (
+          <LawsView
+            initialSection={lawsSection as "tax-laws" | "labor-laws" | "codes" | "annual-figures"}
+            onGoHome={() => goHome()}
+          />
+        )}
       </main>
       <Footer />
       <FloatingButtons />

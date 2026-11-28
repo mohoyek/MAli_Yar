@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 
-export type Tool = "compare" | "salary-tax" | "payroll" | "check-due" | "intacode" | "declaration";
+export type Tool = "compare" | "salary-tax" | "payroll" | "check-due" | "intacode" | "declaration" | "laws";
 
 const services = [
   {
@@ -118,6 +118,7 @@ type LawGroup = {
   href?: string;
   linkLabel: string;
   internalTool?: Tool;
+  internalSection?: string;
 };
 
 const lawGroups: LawGroup[] = [
@@ -125,29 +126,33 @@ const lawGroups: LawGroup[] = [
     icon: FileText,
     title: "قوانین مالیاتی",
     items: ["قانون مالیات‌های مستقیم", "قانون مالیات بر ارزش افزوده", "قانون سامانه مودیان", "بخشنامه‌های مالیاتی"],
-    href: "https://www.tax.gov.ir",
-    linkLabel: "سازمان امور مالیاتی",
+    internalTool: "laws",
+    internalSection: "tax-laws",
+    linkLabel: "مشاهده محتوا",
   },
   {
     icon: Briefcase,
     title: "قوانین کار و بیمه",
     items: ["قانون کار", "قانون تأمین اجتماعی", "قانون بیمه بیکاری", "بخشنامه‌های دستمزد"],
-    href: "https://www.mcla.gov.ir",
-    linkLabel: "وزارت تعاون، کار و رفاه",
+    internalTool: "laws",
+    internalSection: "labor-laws",
+    linkLabel: "مشاهده محتوا",
   },
   {
     icon: Barcode,
     title: "کدها و شناسه‌ها",
     items: ["شناسه کالا و خدمات", "جدول ارتکاز (ضریب مالیاتی)", "اینتاکد", "کدینگ حسابداری"],
-    href: "https://www.intamedia.ir",
-    linkLabel: "پایگاه اینتاکد",
+    internalTool: "laws",
+    internalSection: "codes",
+    linkLabel: "مشاهده محتوا",
   },
   {
     icon: CalendarDays,
     title: "ارقام و مصوبات سالانه",
     items: ["مصوبات دستمزد سالانه", "ارقام سالانه مالیات", "ارزش اجرای املاک", "ضریب حق بیمه"],
-    href: "https://www.mporg.ir",
-    linkLabel: "مرکز پژوهش‌های مجلس",
+    internalTool: "laws",
+    internalSection: "annual-figures",
+    linkLabel: "مشاهده محتوا",
   },
   {
     icon: Table2,
@@ -190,7 +195,7 @@ const faqItems = [
   },
 ];
 
-export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool) => void }) {
+export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: string) => void }) {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", phone: "", service: "", message: "" });
 
@@ -356,7 +361,7 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool) => void }) {
               </ul>
               {g.internalTool ? (
                 <button
-                  onClick={() => onOpenTool(g.internalTool)}
+                  onClick={() => onOpenTool(g.internalTool, g.internalSection)}
                   className="mt-4 text-xs font-medium text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
                 >
                   {g.linkLabel} <ArrowLeft className="h-3 w-3" />

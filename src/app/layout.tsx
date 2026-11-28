@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
+import { Vazirmatn, Markazi_Text, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/lib/theme-context";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
   variable: "--font-vazirmatn",
   display: "swap",
+  weight: ["400", "500", "700", "900"],
+});
+
+const markazi = Markazi_Text({
+  subsets: ["arabic", "latin"],
+  variable: "--font-markazi",
+  display: "swap",
+  weight: ["400", "500", "700"],
+});
+
+const noto = Noto_Naskh_Arabic({
+  subsets: ["arabic", "latin"],
+  variable: "--font-noto",
+  display: "swap",
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -34,10 +50,12 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body
-        className={`${vazirmatn.variable} font-sans antialiased bg-[#F8FAFC] text-[#0F172A]`}
+        className={`${vazirmatn.variable} ${markazi.variable} ${noto.variable} font-sans antialiased bg-[#F8FAFC] text-[#0F172A]`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

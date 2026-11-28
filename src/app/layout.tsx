@@ -54,7 +54,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${vazirmatn.variable} ${markazi.variable} ${noto.variable}`}
     >
-      <body className="antialiased bg-[#F8FAFC] text-[#0F172A]">
+      <body className="antialiased bg-stone-50 text-stone-900 transition-colors duration-300">
         <ThemeProvider>
           {children}
           <Toaster />

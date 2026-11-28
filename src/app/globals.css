@@ -246,8 +246,8 @@ html[data-accent="amber"] {
 
 /* --- پس‌زمینه‌ی بدنه در حالت تیره --- */
 html.dark body {
-  background-color: #0c0a09;
-  color: #e7e5e4;
+  background-color: #0c0a09; /* stone-950 */
+  color: #e7e5e4; /* stone-200 */
 }
 html.dark {
   color-scheme: dark;
@@ -255,37 +255,45 @@ html.dark {
 
 /* ========================================================================== */
 /*  Override کلاس‌های Tailwind در حالت تیره                                     */
-/*  کامپوننت‌ها از کلاسهای صریح bg-white/text-stone-900/... استفاده می‌کنند.
-/*  این بلوک، آن کلاسها را در حالت تیره به معادل‌های stone-800/900/100 تبدیل
-/*  می‌کند تا کل سایت به‌طور خودکار تم تیره بگیرد.                              */
+/*  پالت:                                                                      */
+/*    body / صفحه‌ی پایه: stone-950 (#0c0a09) — تیره‌ترین                       */
+/*    کارت‌ها / پنل‌ها:    stone-900 (#1c1917) — یک پله روشن‌تر از body          */
+/*    پنل‌های ثانویه:     stone-800 (#292524) — برای hover/active              */
+/*    borderها:          stone-800 (#292524) و stone-700 (#44403c)             */
+/*    متن اصلی:          stone-100 (#f5f5f4)                                   */
+/*    متن ثانویه:        stone-300 (#d6d3d1)                                   */
+/*    متن کم‌رنگ:         stone-400 (#a8a29e)                                   */
 /* ========================================================================== */
 
-html.dark .bg-white { background-color: #1c1917; } /* stone-900 */
+/* --- پس‌زمینه‌ها --- */
+html.dark .bg-white { background-color: #1c1917; } /* کارت */
 html.dark .bg-white\/95 { background-color: rgba(28, 25, 23, 0.95); }
 html.dark .bg-white\/90 { background-color: rgba(28, 25, 23, 0.9); }
 html.dark .bg-white\/80 { background-color: rgba(28, 25, 23, 0.8); }
 
-html.dark .bg-stone-50 { background-color: #1c1917; }
-html.dark .bg-stone-50\/40 { background-color: rgba(28, 25, 23, 0.4); }
-html.dark .bg-stone-50\/50 { background-color: rgba(28, 25, 23, 0.5); }
-html.dark .bg-stone-50\/60 { background-color: rgba(28, 25, 23, 0.6); }
-html.dark .bg-stone-50\/70 { background-color: rgba(28, 25, 23, 0.7); }
+/* body / page wrapper */
+html.dark .bg-stone-50 { background-color: #0c0a09; } /* stone-950 */
+html.dark .bg-stone-50\/40 { background-color: rgba(12, 10, 9, 0.4); }
+html.dark .bg-stone-50\/50 { background-color: rgba(12, 10, 9, 0.5); }
+html.dark .bg-stone-50\/60 { background-color: rgba(12, 10, 9, 0.6); }
+html.dark .bg-stone-50\/70 { background-color: rgba(12, 10, 9, 0.7); }
 
-html.dark .bg-stone-100 { background-color: #292524; } /* stone-800 */
-html.dark .bg-stone-100\/50 { background-color: rgba(41, 37, 36, 0.5); }
-html.dark .bg-stone-100\/60 { background-color: rgba(41, 37, 36, 0.6); }
-html.dark .bg-stone-100\/70 { background-color: rgba(41, 37, 36, 0.7); }
-html.dark .bg-stone-100\/80 { background-color: rgba(41, 37, 36, 0.8); }
+/* پنل ثانویه */
+html.dark .bg-stone-100 { background-color: #1c1917; } /* کارت روی کارت */
+html.dark .bg-stone-100\/50 { background-color: rgba(28, 25, 23, 0.5); }
+html.dark .bg-stone-100\/60 { background-color: rgba(28, 25, 23, 0.6); }
+html.dark .bg-stone-100\/70 { background-color: rgba(28, 25, 23, 0.7); }
+html.dark .bg-stone-100\/80 { background-color: rgba(28, 25, 23, 0.8); }
 
-html.dark .bg-stone-200 { background-color: #44403c; } /* stone-700 */
+html.dark .bg-stone-200 { background-color: #292524; } /* stone-800 */
 
-/* bg-stone-900 (footer): در حالت تیره به stone-950 تیره‌تر تبدیل می‌شود */
-html.dark .bg-stone-900 { background-color: #0c0a09; } /* stone-950 */
-html.dark .bg-stone-900\/80 { background-color: rgba(12, 10, 9, 0.8); }
+/* footer و پنل تیره */
+html.dark .bg-stone-900 { background-color: #1c1917; } /* کارت پایه */
+html.dark .bg-stone-900\/80 { background-color: rgba(28, 25, 23, 0.8); }
 
 html.dark .bg-stone-950 { background-color: #0c0a09; }
 
-/* متن — روشن‌سازی در حالت تیره */
+/* --- متن --- */
 html.dark .text-stone-900 { color: #f5f5f4; } /* stone-100 */
 html.dark .text-stone-800 { color: #e7e5e4; } /* stone-200 */
 html.dark .text-stone-700 { color: #d6d3d1; } /* stone-300 */
@@ -294,9 +302,7 @@ html.dark .text-stone-500 { color: #a8a29e; }
 html.dark .text-stone-400 { color: #a8a29e; }
 html.dark .text-stone-300 { color: #d6d3d1; }
 
-/* متن‌های روشن در حالت تیره (text-white و text-stone-100) بدون تغییر می‌مانند */
-
-/* خطوط و borderها */
+/* --- borderها --- */
 html.dark .border-stone-100 { border-color: #292524; } /* stone-800 */
 html.dark .border-stone-100\/80 { border-color: rgba(41, 37, 36, 0.8); }
 html.dark .border-stone-100\/70 { border-color: rgba(41, 37, 36, 0.7); }
@@ -309,41 +315,67 @@ html.dark .border-stone-200\/60 { border-color: rgba(68, 64, 60, 0.6); }
 
 html.dark .border-stone-300 { border-color: #57534e; } /* stone-600 */
 
-/* خطوط جداکننده (divide) */
+/* --- divide --- */
 html.dark .divide-stone-100 > * + * { border-color: #292524; }
 html.dark .divide-stone-200 > * + * { border-color: #44403c; }
+html.dark .divide-y > * + * { border-color: #292524 !important; }
 
-/* gradient در hero */
+/* --- gradient در hero (تیره، با ته‌رنگ لهجه‌ی ملایم) --- */
 html.dark .bg-gradient-to-b.from-teal-50\/40 {
-  background-image: linear-gradient(to bottom, rgba(13, 148, 136, 0.08), #0c0a09 60%, #0c0a09) !important;
+  background-image: linear-gradient(to bottom, rgba(13, 148, 136, 0.08), rgba(12, 10, 9, 0.5) 40%, #0c0a09) !important;
 }
 html.dark .bg-gradient-to-br.from-teal-50 {
-  background-image: linear-gradient(to bottom right, rgba(13, 148, 136, 0.1), #1c1917) !important;
+  background-image: linear-gradient(to bottom right, rgba(13, 148, 136, 0.12), #1c1917) !important;
 }
 html.dark .bg-gradient-to-tr.from-teal-100\/40 {
-  background-image: linear-gradient(to top right, rgba(13, 148, 136, 0.05), rgba(217, 119, 6, 0.05)) !important;
+  background-image: linear-gradient(to top right, rgba(13, 148, 136, 0.1), rgba(217, 119, 6, 0.06)) !important;
 }
 
-/* hover states — در حالت تیره، hoverها به stone-800 برود */
-html.dark .hover\:bg-stone-50:hover { background-color: #292524; }
-html.dark .hover\:bg-stone-100:hover { background-color: #292524; }
-html.dark .hover\:bg-stone-200:hover { background-color: #44403c; }
-html.dark .hover\:bg-stone-800:hover { background-color: #44403c; }
+/* --- hover states --- */
+html.dark .hover\:bg-stone-50:hover { background-color: #1c1917; }
+html.dark .hover\:bg-stone-100:hover { background-color: #1c1917; }
+html.dark .hover\:bg-stone-200:hover { background-color: #292524; }
+html.dark .hover\:bg-stone-800:hover { background-color: #292524; }
 html.dark .hover\:text-stone-900:hover { color: #f5f5f4; }
 html.dark .hover\:text-stone-700:hover { color: #d6d3d1; }
 html.dark .hover\:border-stone-300:hover { border-color: #57534e; }
 html.dark .hover\:border-stone-400:hover { border-color: #78716c; }
+html.dark .hover\:bg-teal-50\/60:hover { background-color: rgba(13, 148, 136, 0.1); }
+html.dark .hover\:bg-teal-50\/40:hover { background-color: rgba(13, 148, 136, 0.08); }
+html.dark .hover\:bg-teal-100:hover { background-color: rgba(13, 148, 136, 0.15); }
+html.dark .hover\:bg-yellow-50\/40:hover { background-color: rgba(13, 148, 136, 0.08); }
 
-/* ring و outline */
+/* --- ring و placeholder --- */
 html.dark .ring-stone-200 { --tw-ring-color: #44403c; }
-
-/* placeholder */
 html.dark .placeholder\:text-stone-400::placeholder { color: #78716c; }
 html.dark .placeholder\:text-stone-500::placeholder { color: #78716c; }
 
-/* divide-y در جدول‌ها */
-html.dark .divide-y { border-color: #292524; }
-
-/* backdrop-blur در header — هدر شیشه‌ای در حالت تیره */
+/* --- backdrop-blur --- */
 html.dark .backdrop-blur { backdrop-filter: blur(8px); }
 html.dark .backdrop-blur-md { backdrop-filter: blur(12px); }
+
+/* --- رنگ‌های state ثانویه (red/green برای alertهای مالی) --- */
+html.dark .bg-red-50 { background-color: rgba(220, 38, 38, 0.12); }
+html.dark .bg-red-50\/60 { background-color: rgba(220, 38, 38, 0.12); }
+html.dark .text-red-800 { color: #fca5a5; } /* red-300 */
+html.dark .border-red-200 { border-color: rgba(220, 38, 38, 0.3); }
+html.dark .text-red-700 { color: #fca5a5; }
+html.dark .text-red-600 { color: #fca5a5; }
+
+html.dark .bg-green-50 { background-color: rgba(16, 185, 129, 0.12); }
+html.dark .text-green-800 { color: #6ee7b7; } /* green-300 */
+html.dark .border-green-200 { border-color: rgba(16, 185, 129, 0.3); }
+
+/* --- شیشه‌ای هدر در حالت تیره --- */
+html.dark header.bg-white\/90,
+html.dark header.bg-white\/95 {
+  background-color: rgba(12, 10, 9, 0.85) !important;
+}
+
+/* --- انتقال نرم رنگ‌ها هنگام تغییر تم --- */
+html, body, header, section, footer, div, button, a, span, p, h1, h2, h3, h4, h5, h6,
+input, textarea, select, table, td, th, tr, thead, tbody {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}

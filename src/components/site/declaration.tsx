@@ -122,23 +122,23 @@ export function DeclarationForm({ onGoHome }: { onGoHome: () => void }) {
       {/* Hero */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-yellow-100/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <button
                 onClick={onGoHome}
-                className="text-sm text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 mb-4"
+                className="text-sm text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-4"
               >
                 <ArrowRight className="h-4 w-4" /> بازگشت به خانه
               </button>
-              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-3 py-1 rounded-full text-xs font-medium">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-500 ml-1" />
+              <Badge className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-3 py-1 rounded-full text-xs font-medium">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-700 ml-1" />
                 فرم شبیه‌سازی‌شده — خروجی استاندارد
               </Badge>
-              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                شبیه‌ساز <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">اظهارنامه عملکرد</mark> و <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">ارزش افزوده</mark>
+              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-stone-900 leading-tight">
+                شبیه‌ساز <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">اظهارنامه عملکرد</mark> و <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">ارزش افزوده</mark>
               </h1>
-              <p className="mt-4 text-slate-600 text-sm md:text-base max-w-2xl leading-7">
+              <p className="mt-4 text-stone-600 text-sm md:text-base max-w-2xl leading-7">
                 فیلدهای استاندارد اظهارنامه عملکرد (مالیات بر درآمد) و ارزش
                 افزوده را مانند اظهارنامه واقعی پر کنید تا خروجی‌های استاندارد
                 مالیاتی — شامل درآمد مشمول، پله‌های مالیاتی، مالیات خروجی و
@@ -149,7 +149,7 @@ export function DeclarationForm({ onGoHome }: { onGoHome: () => void }) {
                   onClick={() =>
                     document.getElementById("form")?.scrollIntoView({ behavior: "smooth" })
                   }
-                  className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-5"
+                  className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-5"
                 >
                   شروع پر کردن فرم <ChevronLeft className="h-4 w-4 mr-1" />
                 </Button>
@@ -166,12 +166,12 @@ export function DeclarationForm({ onGoHome }: { onGoHome: () => void }) {
       <section id="form" className="pb-8 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <Tabs defaultValue="income" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 max-w-md mb-6 bg-slate-100 rounded-xl p-1">
-              <TabsTrigger value="income" className="rounded-lg data-[state=active]:bg-yellow-400 data-[state=active]:text-slate-900">
+            <TabsList className="grid w-full grid-cols-2 max-w-md mb-6 bg-stone-100 rounded-xl p-1">
+              <TabsTrigger value="income" className="rounded-lg data-[state=active]:bg-teal-600 data-[state=active]:text-stone-900">
                 <FileText className="h-4 w-4 ml-1.5" />
                 اظهارنامه عملکرد
               </TabsTrigger>
-              <TabsTrigger value="vat" className="rounded-lg data-[state=active]:bg-yellow-400 data-[state=active]:text-slate-900">
+              <TabsTrigger value="vat" className="rounded-lg data-[state=active]:bg-teal-600 data-[state=active]:text-stone-900">
                 <Receipt className="h-4 w-4 ml-1.5" />
                 اظهارنامه ارزش افزوده
               </TabsTrigger>
@@ -189,20 +189,20 @@ export function DeclarationForm({ onGoHome }: { onGoHome: () => void }) {
       {/* FAQ */}
       <section className="pb-12">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
-          <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-yellow-500" /> سوالات متداول
+          <h2 className="text-xl font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-teal-700" /> سوالات متداول
           </h2>
           <Accordion
             type="single"
             collapsible
-            className="bg-white rounded-2xl border border-slate-200 px-4"
+            className="bg-white rounded-2xl border border-stone-200 px-4"
           >
             {faqItems.map((f, i) => (
               <AccordionItem key={i} value={`i${i}`}>
                 <AccordionTrigger className="text-right text-sm font-medium">
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-600 leading-7">
+                <AccordionContent className="text-sm text-stone-600 leading-7">
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
@@ -359,13 +359,13 @@ function IncomeDeclaration() {
   return (
     <div className="space-y-6">
       {/* Identification card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-stone-100 bg-stone-50/50 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText className="h-5 w-5 text-yellow-600" />
-            <h2 className="font-bold text-slate-900">اظهارنامه مالیات بر عملکرد اشخاص حقیقی/حقوقی</h2>
+            <FileText className="h-5 w-5 text-teal-600" />
+            <h2 className="font-bold text-stone-900">اظهارنامه مالیات بر عملکرد اشخاص حقیقی/حقوقی</h2>
           </div>
-          <span className="text-xs text-slate-500">سال عملکرد {form.year}</span>
+          <span className="text-xs text-stone-500">سال عملکرد {form.year}</span>
         </div>
         <div className="p-6 space-y-5">
           {/* Section: مودی */}
@@ -457,24 +457,24 @@ function IncomeDeclaration() {
 
             {/* نمایش فعالیت انتخاب‌شده + ضریب سود */}
             {form.intacodeCode && (
-              <div className="mt-4 rounded-xl bg-yellow-50 border border-yellow-200 p-4">
+              <div className="mt-4 rounded-xl bg-teal-50 border border-teal-100 p-4">
                 <div className="flex items-start gap-3 flex-wrap">
-                  <Badge className="bg-yellow-400 text-slate-900 border-yellow-400 hover:bg-yellow-400 px-2.5 py-1 rounded-full text-xs font-bold tabular-nums" dir="ltr">
+                  <Badge className="bg-teal-600 text-white border-teal-600 hover:bg-teal-600 px-2.5 py-1 rounded-full text-xs font-bold tabular-nums" dir="ltr">
                     {form.intacodeCode}
                   </Badge>
                   <div className="flex-1 min-w-[200px]">
-                    <div className="text-sm font-bold text-slate-900 leading-6">
+                    <div className="text-sm font-bold text-stone-900 leading-6">
                       {form.intacodeTitle}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                      <span>بخش: <b className="text-slate-800">{form.intacodeSector}</b></span>
+                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-stone-600">
+                      <span>بخش: <b className="text-stone-800">{form.intacodeSector}</b></span>
                       {form.intacodeCoefficient != null && (
-                        <span>ضریب سود فعالیت: <b className="text-yellow-800 tabular-nums">{faPercent(form.intacodeCoefficient / 100, 2)}</b></span>
+                        <span>ضریب سود فعالیت: <b className="text-teal-800 tabular-nums">{faPercent(form.intacodeCoefficient / 100, 2)}</b></span>
                       )}
                       {form.intacodeGrossCoefficient != null && (
-                        <span>سود ناویژه: <b className="text-slate-800 tabular-nums">{faPercent(form.intacodeGrossCoefficient / 100, 2)}</b></span>
+                        <span>سود ناویژه: <b className="text-stone-800 tabular-nums">{faPercent(form.intacodeGrossCoefficient / 100, 2)}</b></span>
                       )}
-                      <span>سال مرجع اینتاکد: <b className="text-slate-800">{form.intacodeYear}</b></span>
+                      <span>سال مرجع اینتاکد: <b className="text-stone-800">{form.intacodeYear}</b></span>
                     </div>
                   </div>
                 </div>
@@ -563,16 +563,16 @@ function IncomeDeclaration() {
             </div>
           </FormSection>
 
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <p className="text-xs text-slate-600 leading-6 flex items-start gap-1">
-              <Info className="h-4 w-4 shrink-0 mt-0.5 text-yellow-600" /> {yearNote}
+          <div className="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <p className="text-xs text-stone-600 leading-6 flex items-start gap-1">
+              <Info className="h-4 w-4 shrink-0 mt-0.5 text-teal-600" /> {yearNote}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <Button
               onClick={calculate}
-              className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-6"
+              className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-6"
             >
               <Calculator className="h-4 w-4 ml-1" /> محاسبه و صدور خروجی
             </Button>
@@ -609,11 +609,11 @@ function IncomeResultPanel({
   const brackets = INCOME_BRACKETS[form.year];
   const isPayable = result.finalTax >= 0;
   return (
-    <div id="income-result" className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print:shadow-none print:border-0">
-      <div className="px-6 py-4 border-b border-slate-100 bg-yellow-50/60 flex items-center justify-between print:bg-transparent">
+    <div id="income-result" className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden print:shadow-none print:border-0">
+      <div className="px-6 py-4 border-b border-stone-100 bg-teal-50/60 flex items-center justify-between print:bg-transparent">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-yellow-600" />
-          <h2 className="font-bold text-slate-900">خروجی استاندارد اظهارنامه عملکرد</h2>
+          <CheckCircle2 className="h-5 w-5 text-teal-600" />
+          <h2 className="font-bold text-stone-900">خروجی استاندارد اظهارنامه عملکرد</h2>
         </div>
         <Button onClick={onPrint} variant="outline" size="sm" className="rounded-full print:hidden">
           <Printer className="h-4 w-4 ml-1" /> چاپ خروجی
@@ -630,9 +630,9 @@ function IncomeResultPanel({
         </div>
 
         {/* جدول خروجی استاندارد */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-stone-200">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-slate-500 text-xs">
+            <thead className="bg-stone-50 text-stone-500 text-xs">
               <tr>
                 <th className="text-right px-4 py-3 font-medium">ردیف</th>
                 <th className="text-right px-4 py-3 font-medium">شرح</th>
@@ -659,12 +659,12 @@ function IncomeResultPanel({
 
         {/* محاسبه پله‌ای مالیات */}
         {result.taxableIncome > 0 ? (
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
-              <h3 className="text-sm font-bold text-slate-900">محاسبه پله‌ای مالیات (ماده ۱۳۱)</h3>
+          <div className="overflow-x-auto rounded-xl border border-stone-200">
+            <div className="px-4 py-3 border-b border-stone-100 bg-stone-50">
+              <h3 className="text-sm font-bold text-stone-900">محاسبه پله‌ای مالیات (ماده ۱۳۱)</h3>
             </div>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-slate-500 text-xs">
+              <thead className="bg-stone-50 text-stone-500 text-xs">
                 <tr>
                   <th className="text-right px-4 py-3 font-medium">پله</th>
                   <th className="text-right px-4 py-3 font-medium">نرخ</th>
@@ -679,11 +679,11 @@ function IncomeResultPanel({
                   const isInf = !isFinite(cur);
                   return (
                     <tr key={i}>
-                      <td className="px-4 py-3 text-slate-700">
+                      <td className="px-4 py-3 text-stone-700">
                         {isInf ? `مازاد بر ${faNum(prev)}` : `${faNum(prev)} تا ${faNum(cur)}`}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-xs font-bold">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">
                           {faPercent(b.rate, 0)}
                         </span>
                       </td>
@@ -692,11 +692,11 @@ function IncomeResultPanel({
                     </tr>
                   );
                 })}
-                <tr className="bg-yellow-50">
-                  <td className="px-4 py-3 font-bold text-slate-900" colSpan={3}>
+                <tr className="bg-teal-50">
+                  <td className="px-4 py-3 font-bold text-stone-900" colSpan={3}>
                     جمع مالیات متعلقه
                   </td>
-                  <td className="px-4 py-3 text-left tabular-nums font-extrabold text-slate-900">
+                  <td className="px-4 py-3 text-left tabular-nums font-extrabold text-stone-900">
                     {faNum(result.taxDue)}
                   </td>
                 </tr>
@@ -704,8 +704,8 @@ function IncomeResultPanel({
             </table>
           </div>
         ) : (
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-600 flex items-center gap-2">
-            <Info className="h-4 w-4 text-yellow-600" />
+          <div className="rounded-xl bg-stone-50 border border-stone-200 p-4 text-sm text-stone-600 flex items-center gap-2">
+            <Info className="h-4 w-4 text-teal-600" />
             درآمد مشمول صفر است؛ به دلیل معافیت ماده ۱۰۱ یا کاهش سود حسابداری. مالیات متعلقه صفر است.
           </div>
         )}
@@ -722,8 +722,8 @@ function IncomeResultPanel({
           />
         </div>
 
-        <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 leading-6">
-          <div className="font-bold text-slate-900 mb-2">یادداشت محاسباتی</div>
+        <div className="rounded-xl border border-stone-200 p-4 text-xs text-stone-600 leading-6">
+          <div className="font-bold text-stone-900 mb-2">یادداشت محاسباتی</div>
           <ul className="space-y-1 list-disc pr-4">
             <li>نرخ مؤثر مالیات نسبت به سود حسابداری: <span className="font-bold tabular-nums">{faPercent(result.effectiveRate)}</span></li>
             <li>محاسبه بر اساس پله‌های ماده ۱۳۱ قانون مالیات‌های مستقیم و تبصره‌های بودجه سال {form.year} است.</li>
@@ -864,13 +864,13 @@ function VATDeclaration() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-stone-100 bg-stone-50/50 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Receipt className="h-5 w-5 text-yellow-600" />
-            <h2 className="font-bold text-slate-900">اظهارنامه مالیات بر ارزش افزوده</h2>
+            <Receipt className="h-5 w-5 text-teal-600" />
+            <h2 className="font-bold text-stone-900">اظهارنامه مالیات بر ارزش افزوده</h2>
           </div>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-stone-500">
             سال {form.year} — {periodLabel}
           </span>
         </div>
@@ -1034,9 +1034,9 @@ function VATDeclaration() {
             </div>
           </FormSection>
 
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <p className="text-xs text-slate-600 leading-6 flex items-start gap-1">
-              <Info className="h-4 w-4 shrink-0 mt-0.5 text-yellow-600" />
+          <div className="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <p className="text-xs text-stone-600 leading-6 flex items-start gap-1">
+              <Info className="h-4 w-4 shrink-0 mt-0.5 text-teal-600" />
               نرخ استاندارد مالیات بر ارزش افزوده {faPercent(VAT_RATE, 0)} است. صادرات با نرخ صفر و
               فروش معاف (موضوع ماده ۱۲) مالیات‌بردار نیست. مالیات خروجی بر فروش مشمول،
               و مالیات ورودی بر خریدهای دارای فاکتور رسمی محاسبه می‌شود.
@@ -1046,7 +1046,7 @@ function VATDeclaration() {
           <div className="flex flex-wrap gap-3">
             <Button
               onClick={calculate}
-              className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-6"
+              className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-6"
             >
               <Calculator className="h-4 w-4 ml-1" /> محاسبه و صدور خروجی
             </Button>
@@ -1083,11 +1083,11 @@ function VATResultPanel({
   const isPayable = result.payableVAT > 0;
 
   return (
-    <div id="vat-result" className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print:shadow-none print:border-0">
-      <div className="px-6 py-4 border-b border-slate-100 bg-yellow-50/60 flex items-center justify-between print:bg-transparent">
+    <div id="vat-result" className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden print:shadow-none print:border-0">
+      <div className="px-6 py-4 border-b border-stone-100 bg-teal-50/60 flex items-center justify-between print:bg-transparent">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-5 w-5 text-yellow-600" />
-          <h2 className="font-bold text-slate-900">
+          <CheckCircle2 className="h-5 w-5 text-teal-600" />
+          <h2 className="font-bold text-stone-900">
             خروجی استاندارد اظهارنامه ارزش افزوده — {periodLabel} {form.year}
           </h2>
         </div>
@@ -1112,9 +1112,9 @@ function VATResultPanel({
         </div>
 
         {/* جدول خروجی استاندارد */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-stone-200">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-slate-500 text-xs">
+            <thead className="bg-stone-50 text-stone-500 text-xs">
               <tr>
                 <th className="text-right px-4 py-3 font-medium">ردیف</th>
                 <th className="text-right px-4 py-3 font-medium">شرح</th>
@@ -1138,29 +1138,29 @@ function VATResultPanel({
         </div>
 
         {/* جمع‌بندی نهایی */}
-        <div className="rounded-xl border border-slate-200 overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
-            <h3 className="text-sm font-bold text-slate-900">محاسبه نهایی مالیات قابل پرداخت</h3>
+        <div className="rounded-xl border border-stone-200 overflow-hidden">
+          <div className="px-4 py-3 border-b border-stone-100 bg-stone-50">
+            <h3 className="text-sm font-bold text-stone-900">محاسبه نهایی مالیات قابل پرداخت</h3>
           </div>
           <table className="w-full text-sm">
             <tbody className="divide-y divide-slate-100">
               <tr>
-                <td className="px-4 py-3 text-slate-600">مالیات خروجی (مشمول + معکوس)</td>
+                <td className="px-4 py-3 text-stone-600">مالیات خروجی (مشمول + معکوس)</td>
                 <td className="px-4 py-3 text-left tabular-nums font-medium">
                   {faNum(result.outputVAT + result.reverseChargeOutputVAT)} ریال
                 </td>
               </tr>
               <tr>
-                <td className="px-4 py-3 text-slate-600">(−) جمع اعتبار مالیاتی (ورودی + انتقالی)</td>
+                <td className="px-4 py-3 text-stone-600">(−) جمع اعتبار مالیاتی (ورودی + انتقالی)</td>
                 <td className="px-4 py-3 text-left tabular-nums font-medium">
                   {faNum(result.totalCredit)} ریال
                 </td>
               </tr>
               <tr className={isPayable ? "bg-red-50" : "bg-green-50"}>
-                <td className="px-4 py-3 font-bold text-slate-900">
+                <td className="px-4 py-3 font-bold text-stone-900">
                   {isPayable ? "مالیات خالص قابل پرداخت" : "اعتبار مالیاتی قابل استرداد/انتقال به دوره بعد"}
                 </td>
-                <td className="px-4 py-3 text-left tabular-nums font-extrabold text-slate-900">
+                <td className="px-4 py-3 text-left tabular-nums font-extrabold text-stone-900">
                   {faNum(Math.abs(result.netVAT))} ریال
                 </td>
               </tr>
@@ -1182,8 +1182,8 @@ function VATResultPanel({
           </div>
         )}
 
-        <div className="rounded-xl border border-slate-200 p-4 text-xs text-slate-600 leading-6">
-          <div className="font-bold text-slate-900 mb-2">یادداشت محاسباتی</div>
+        <div className="rounded-xl border border-stone-200 p-4 text-xs text-stone-600 leading-6">
+          <div className="font-bold text-stone-900 mb-2">یادداشت محاسباتی</div>
           <ul className="space-y-1 list-disc pr-4">
             <li>نرخ استاندارد مالیات بر ارزش افزوده: {faPercent(VAT_RATE, 0)}</li>
             <li>صادرات با نرخ صفر و فروش معاف (موضوع ماده ۱۲) در مالیات‌برداری لحاظ نمی‌شوند.</li>
@@ -1210,12 +1210,12 @@ function FormSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 p-4">
+    <div className="rounded-xl border border-stone-200 p-4">
       <div className="flex items-center gap-2 mb-3">
-        <span className="grid place-items-center h-7 w-7 rounded-lg bg-yellow-100 text-yellow-700">
+        <span className="grid place-items-center h-7 w-7 rounded-lg bg-teal-50 text-teal-700">
           {icon}
         </span>
-        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        <h3 className="text-sm font-bold text-stone-900">{title}</h3>
       </div>
       {children}
     </div>
@@ -1225,7 +1225,7 @@ function FormSection({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-slate-600 mb-1.5">{label}</label>
+      <label className="block text-xs font-medium text-stone-600 mb-1.5">{label}</label>
       {children}
     </div>
   );
@@ -1254,7 +1254,7 @@ function MoneyField({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-slate-600 mb-1.5">{label}</label>
+      <label className="block text-xs font-medium text-stone-600 mb-1.5">{label}</label>
       <Input
         inputMode="numeric"
         value={displayValue}
@@ -1286,21 +1286,21 @@ function ResultStat({
       : tone === "success"
       ? "bg-green-50 border-green-200"
       : accent
-      ? "bg-yellow-50 border-yellow-200"
-      : "bg-white border-slate-200";
+      ? "bg-teal-50 border-teal-100"
+      : "bg-white border-stone-200";
   const txt =
     tone === "danger"
       ? "text-red-800"
       : tone === "success"
       ? "text-green-800"
       : accent
-      ? "text-yellow-800"
-      : "text-slate-900";
+      ? "text-teal-800"
+      : "text-stone-900";
   return (
     <div className={`rounded-2xl border p-4 ${cls}`}>
-      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-xs text-stone-500">{label}</div>
       <div className={`mt-1 text-lg md:text-xl font-extrabold tabular-nums ${txt}`}>{value}</div>
-      {unit && <div className="text-[10px] text-slate-400 mt-0.5">{unit}</div>}
+      {unit && <div className="text-[10px] text-stone-400 mt-0.5">{unit}</div>}
     </div>
   );
 }
@@ -1321,18 +1321,18 @@ function FinalStat({
       ? "bg-red-50 border-red-200"
       : tone === "success"
       ? "bg-green-50 border-green-200"
-      : "bg-white border-slate-200";
+      : "bg-white border-stone-200";
   const txt =
     tone === "danger"
       ? "text-red-800"
       : tone === "success"
       ? "text-green-800"
-      : "text-slate-900";
+      : "text-stone-900";
   return (
     <div className={`rounded-2xl border p-4 ${cls}`}>
-      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-xs text-stone-500">{label}</div>
       <div className={`mt-1 text-lg font-extrabold tabular-nums ${txt}`}>{value}</div>
-      {unit && <div className="text-[10px] text-slate-400 mt-0.5">{unit}</div>}
+      {unit && <div className="text-[10px] text-stone-400 mt-0.5">{unit}</div>}
     </div>
   );
 }
@@ -1351,10 +1351,10 @@ function OutputRow({
   highlight?: boolean;
 }) {
   return (
-    <tr className={highlight ? "bg-yellow-50" : total ? "bg-slate-50" : ""}>
-      <td className="px-4 py-2.5 text-slate-500 text-xs tabular-nums">{no ?? ""}</td>
-      <td className={`px-4 py-2.5 ${total ? "font-bold text-slate-900" : "text-slate-700"} text-sm`}>{label}</td>
-      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold text-slate-900" : "text-slate-800"} text-sm`}>
+    <tr className={highlight ? "bg-teal-50" : total ? "bg-stone-50" : ""}>
+      <td className="px-4 py-2.5 text-stone-500 text-xs tabular-nums">{no ?? ""}</td>
+      <td className={`px-4 py-2.5 ${total ? "font-bold text-stone-900" : "text-stone-700"} text-sm`}>{label}</td>
+      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold text-stone-900" : "text-stone-800"} text-sm`}>
         {faNum(value)}
       </td>
     </tr>
@@ -1375,13 +1375,13 @@ function OutputRowVAT({
   total?: boolean;
 }) {
   return (
-    <tr className={total ? "bg-slate-50" : ""}>
-      <td className="px-4 py-2.5 text-slate-500 text-xs tabular-nums">{no ?? ""}</td>
-      <td className={`px-4 py-2.5 ${total ? "font-bold text-slate-900" : "text-slate-700"} text-sm`}>{label}</td>
-      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold" : ""} text-sm text-slate-800`}>
+    <tr className={total ? "bg-stone-50" : ""}>
+      <td className="px-4 py-2.5 text-stone-500 text-xs tabular-nums">{no ?? ""}</td>
+      <td className={`px-4 py-2.5 ${total ? "font-bold text-stone-900" : "text-stone-700"} text-sm`}>{label}</td>
+      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold" : ""} text-sm text-stone-800`}>
         {faNum(value)}
       </td>
-      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold text-slate-900" : "text-slate-700"} text-sm`}>
+      <td className={`px-4 py-2.5 text-left tabular-nums ${total ? "font-extrabold text-stone-900" : "text-stone-700"} text-sm`}>
         {faNum(vat)}
       </td>
     </tr>
@@ -1477,7 +1477,7 @@ function IntacodeSearch({
 
   return (
     <div>
-      <label className="block text-xs font-medium text-slate-600 mb-1.5">
+      <label className="block text-xs font-medium text-stone-600 mb-1.5">
         نوع فعالیت (جستجو در اینتاکد — سال {selectedYearLabel})
       </label>
       <Popover open={open} onOpenChange={setOpen}>
@@ -1486,20 +1486,20 @@ function IntacodeSearch({
             type="button"
             role="combobox"
             aria-expanded={open}
-            className="w-full h-11 px-3 flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-white text-sm hover:border-slate-300 transition-colors text-right"
+            className="w-full h-11 px-3 flex items-center justify-between gap-2 rounded-md border border-stone-200 bg-white text-sm hover:border-slate-300 transition-colors text-right"
           >
             {value && value.code ? (
               <span className="flex items-center gap-2 flex-1 min-w-0">
                 <Badge
-                  className="bg-yellow-400 text-slate-900 border-yellow-400 hover:bg-yellow-400 px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0"
+                  className="bg-teal-600 text-white border-teal-600 hover:bg-teal-600 px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0"
                   dir="ltr"
                 >
                   {value.code}
                 </Badge>
-                <span className="text-slate-700 truncate text-xs">{value.title}</span>
+                <span className="text-stone-700 truncate text-xs">{value.title}</span>
               </span>
             ) : (
-              <span className="flex items-center gap-2 text-slate-400 text-sm">
+              <span className="flex items-center gap-2 text-stone-400 text-sm">
                 <Search className="h-4 w-4 shrink-0" />
                 جستجوی کد / عنوان فعالیت…
               </span>
@@ -1508,14 +1508,14 @@ function IntacodeSearch({
               {value && value.code && (
                 <span
                   onClick={handleClear}
-                  className="grid place-items-center h-6 w-6 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  className="grid place-items-center h-6 w-6 rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700"
                   aria-label="پاک کردن"
                 >
                   <X className="h-3.5 w-3.5" />
                 </span>
               )}
               <ChevronLeft
-                className={`h-4 w-4 text-slate-400 transition-transform ${open ? "-rotate-90" : ""}`}
+                className={`h-4 w-4 text-stone-400 transition-transform ${open ? "-rotate-90" : ""}`}
               />
             </span>
           </button>
@@ -1532,15 +1532,15 @@ function IntacodeSearch({
               onValueChange={setQuery}
             />
             {/* فیلتر بخش */}
-            <div className="px-2 pt-2 pb-1 flex items-center gap-1 flex-wrap border-b border-slate-100">
-              <span className="text-[10px] text-slate-500 ml-1">بخش:</span>
+            <div className="px-2 pt-2 pb-1 flex items-center gap-1 flex-wrap border-b border-stone-100">
+              <span className="text-[10px] text-stone-500 ml-1">بخش:</span>
               <button
                 type="button"
                 onClick={() => setSector("")}
                 className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
                   sector === ""
-                    ? "bg-yellow-400 text-slate-900 border-yellow-400"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
+                    ? "bg-teal-600 text-white border-teal-600"
+                    : "bg-white text-stone-600 border-stone-200 hover:border-slate-400"
                 }`}
               >
                 همه ({faNum(yearData.length)})
@@ -1552,8 +1552,8 @@ function IntacodeSearch({
                   onClick={() => setSector(s)}
                   className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition-colors ${
                     sector === s
-                      ? "bg-yellow-400 text-slate-900 border-yellow-400"
-                      : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
+                      ? "bg-teal-600 text-white border-teal-600"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-slate-400"
                   }`}
                 >
                   {s} ({faNum(sectorCounts[s] ?? 0)})
@@ -1577,25 +1577,25 @@ function IntacodeSearch({
                       className="flex items-start gap-2 py-2"
                     >
                       <Badge
-                        className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0 mt-0.5"
+                        className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums shrink-0 mt-0.5"
                         dir="ltr"
                       >
                         {e.code}
                       </Badge>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs text-slate-800 leading-5 line-clamp-2">
+                        <div className="text-xs text-stone-800 leading-5 line-clamp-2">
                           {e.title}
                         </div>
-                        <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-500">
+                        <div className="mt-1 flex items-center gap-2 text-[10px] text-stone-500">
                           <span>{e.sector}</span>
                           {e.coefficient != null && (
                             <span className="tabular-nums">
-                              ضریب: <b className="text-yellow-700">{faPercent(e.coefficient / 100, 2)}</b>
+                              ضریب: <b className="text-teal-700">{faPercent(e.coefficient / 100, 2)}</b>
                             </span>
                           )}
                           {e.grossCoefficient != null && (
                             <span className="tabular-nums">
-                              ناویژه: <b className="text-slate-700">{faPercent(e.grossCoefficient / 100, 2)}</b>
+                              ناویژه: <b className="text-stone-700">{faPercent(e.grossCoefficient / 100, 2)}</b>
                             </span>
                           )}
                         </div>
@@ -1606,7 +1606,7 @@ function IntacodeSearch({
               )}
             </CommandList>
             {/* فوتر شمارش */}
-            <div className="px-3 py-2 border-t border-slate-100 text-[10px] text-slate-500 flex items-center justify-between">
+            <div className="px-3 py-2 border-t border-stone-100 text-[10px] text-stone-500 flex items-center justify-between">
               <span>
                 نمایش {faNum(filtered.length)} از {faNum(totalMatches)} فعالیت
                 {totalMatches > MAX_RESULTS && " (افزون بر ۶۰ نتیجه نمایش داده نمی‌شود)"}

@@ -109,23 +109,23 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
     <div className="min-h-screen">
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-yellow-100/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <button
                 onClick={onGoHome}
-                className="text-sm text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 mb-4"
+                className="text-sm text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-4"
               >
                 <ArrowRight className="h-4 w-4" /> بازگشت به خانه
               </button>
-              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-3 py-1 rounded-full text-xs font-medium">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-500 ml-1" />
+              <Badge className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-3 py-1 rounded-full text-xs font-medium">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-700 ml-1" />
                 حسابداری — راس‌گیری چک
               </Badge>
-              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                محاسبه <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">راس</mark> مجموعه چک
+              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-stone-900 leading-tight">
+                محاسبه <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">راس</mark> مجموعه چک
               </h1>
-              <p className="mt-4 text-slate-600 text-sm md:text-base max-w-2xl leading-7">
+              <p className="mt-4 text-stone-600 text-sm md:text-base max-w-2xl leading-7">
                 مبلغ و تاریخ سررسید هر چک (شمسی) را وارد کنید تا تاریخ میانگین موزون
                 (راس) و مجموع مبلغ چک‌ها به‌صورت زنده محاسبه شود. ابزار برای
                 برآورد زمان وصول گیره چک دریافتی کاربرد دارد.
@@ -135,7 +135,7 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
                   onClick={() =>
                     document.getElementById("calc")?.scrollIntoView({ behavior: "smooth" })
                   }
-                  className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-5"
+                  className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-5"
                 >
                   افزودن چک <ChevronLeft className="h-4 w-4 mr-1" />
                 </Button>
@@ -150,20 +150,20 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
 
       <section id="calc" className="pb-8 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-bold text-slate-900">فهرست چک‌ها</h2>
+              <h2 className="font-bold text-stone-900">فهرست چک‌ها</h2>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={loadSample} className="rounded-full">
                   <Sparkles className="h-4 w-4 ml-1" /> نمونه
                 </Button>
-                <Button size="sm" onClick={addRow} className="rounded-full bg-yellow-400 text-slate-900 hover:bg-yellow-500">
+                <Button size="sm" onClick={addRow} className="rounded-full bg-teal-600 text-white hover:bg-teal-700">
                   <Plus className="h-4 w-4 ml-1" /> افزودن چک
                 </Button>
               </div>
             </div>
 
-            <div className="hidden md:grid grid-cols-[1fr_220px_44px] gap-3 px-2 pb-2 text-xs text-slate-500">
+            <div className="hidden md:grid grid-cols-[1fr_220px_44px] gap-3 px-2 pb-2 text-xs text-stone-500">
               <span>مبلغ چک (ریال)</span>
               <span>تاریخ سررسید (شمسی)</span>
               <span />
@@ -191,7 +191,7 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
                       variant="ghost"
                       size="icon"
                       onClick={() => removeRow(r.id)}
-                      className="text-slate-400 hover:text-red-500"
+                      className="text-stone-400 hover:text-red-500"
                       aria-label="حذف"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
               })}
             </div>
 
-            <p className="mt-4 text-xs text-slate-500 leading-6 flex items-start gap-1">
+            <p className="mt-4 text-xs text-stone-500 leading-6 flex items-start gap-1">
               <Info className="h-4 w-4 shrink-0 mt-0.5" />
               محاسبه به‌صورت زنده انجام می‌شود؛ ردیف‌های بدون مبلغ یا با تاریخ نامعتبر در نتیجه لحاظ نمی‌شوند.
             </p>
@@ -213,14 +213,14 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
         <section className="pb-10">
           <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="md:col-span-1 bg-yellow-400 text-slate-900 rounded-2xl p-6 shadow-sm">
+              <div className="md:col-span-1 bg-teal-600 text-white rounded-2xl p-6 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <CalendarClock className="h-5 w-5" /> راس مجموعه چک‌ها
                 </div>
                 <div className="mt-2 text-3xl font-extrabold tabular-nums" dir="ltr">
                   {formatJalali(ras)}
                 </div>
-                <div className="mt-1 text-xs text-slate-800/70">تاریخ میانگین موزون سررسید</div>
+                <div className="mt-1 text-xs text-stone-800/70">تاریخ میانگین موزون سررسید</div>
               </div>
               <div className="md:col-span-2 grid grid-cols-2 gap-4">
                 <Stat label="تعداد چک معتبر" value={faNum(valid.length)} />
@@ -228,13 +228,13 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-100">
-                <h2 className="font-bold text-slate-900">جزئیات چک‌ها</h2>
+            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+              <div className="px-6 py-4 border-b border-stone-100">
+                <h2 className="font-bold text-stone-900">جزئیات چک‌ها</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-slate-50 text-slate-500 text-xs">
+                  <thead className="bg-stone-50 text-stone-500 text-xs">
                     <tr>
                       <th className="text-right px-6 py-3 font-medium">ردیف</th>
                       <th className="text-left px-6 py-3 font-medium">مبلغ (ریال)</th>
@@ -247,7 +247,7 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
                       const ok = p.amount > 0 && !isNaN(p.dn);
                       return (
                         <tr key={i}>
-                          <td className="px-6 py-3 text-slate-500">{faNum(i + 1)}</td>
+                          <td className="px-6 py-3 text-stone-500">{faNum(i + 1)}</td>
                           <td className="px-6 py-3 text-left tabular-nums">{faNum(p.amount)}</td>
                           <td className="px-6 py-3 text-left tabular-nums">
                             {ok ? (
@@ -262,16 +262,16 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
                         </tr>
                       );
                     })}
-                    <tr className="bg-yellow-50">
-                      <td className="px-6 py-3 font-bold text-slate-900">جمع</td>
-                      <td className="px-6 py-3 text-left tabular-nums font-extrabold text-slate-900">{faNum(total)}</td>
-                      <td className="px-6 py-3 text-left tabular-nums font-bold text-slate-900">راس: {formatJalali(ras)}</td>
+                    <tr className="bg-teal-50">
+                      <td className="px-6 py-3 font-bold text-stone-900">جمع</td>
+                      <td className="px-6 py-3 text-left tabular-nums font-extrabold text-stone-900">{faNum(total)}</td>
+                      <td className="px-6 py-3 text-left tabular-nums font-bold text-stone-900">راس: {formatJalali(ras)}</td>
                       <td className="px-6 py-3 text-left tabular-nums font-bold">۱۰۰٪</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div className="px-6 py-4 border-t border-slate-100 text-xs text-slate-500 leading-6">
+              <div className="px-6 py-4 border-t border-stone-100 text-xs text-stone-500 leading-6">
                 راس = (Σ مبلغᵢ × روزِ سررسیدᵢ) ÷ Σ مبلغ = {faNumDec(weightedDn, 1)} (روز پایه) ← {formatJalali(ras)}
               </div>
             </div>
@@ -281,14 +281,14 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
 
       <section className="pb-12">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
-          <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-yellow-500" /> سوالات متداول
+          <h2 className="text-xl font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-teal-700" /> سوالات متداول
           </h2>
-          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-slate-200 px-4">
+          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-stone-200 px-4">
             {faqItems.map((f, i) => (
               <AccordionItem key={i} value={`i${i}`}>
                 <AccordionTrigger className="text-right text-sm font-medium">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-600 leading-7">{f.a}</AccordionContent>
+                <AccordionContent className="text-sm text-stone-600 leading-7">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -312,18 +312,18 @@ function Stat({
   return (
     <div
       className={`rounded-2xl border p-4 ${
-        accent ? "bg-yellow-50 border-yellow-200" : "bg-white border-slate-200"
+        accent ? "bg-teal-50 border-teal-100" : "bg-white border-stone-200"
       }`}
     >
-      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-xs text-stone-500">{label}</div>
       <div
         className={`mt-1 text-lg md:text-xl font-extrabold tabular-nums ${
-          accent ? "text-yellow-800" : "text-slate-900"
+          accent ? "text-teal-800" : "text-stone-900"
         }`}
       >
         {value}
       </div>
-      {unit && <div className="text-[10px] text-slate-400 mt-0.5">{unit}</div>}
+      {unit && <div className="text-[10px] text-stone-400 mt-0.5">{unit}</div>}
     </div>
   );
 }

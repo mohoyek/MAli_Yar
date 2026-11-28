@@ -74,14 +74,14 @@ export function Footer() {
     { label: "ساعات کاری", value: "۸ صبح الی ۱۷:۳۰" },
   ];
   return (
-    <footer className="mt-12 bg-slate-950 text-slate-300">
+    <footer className="mt-12 bg-stone-900 text-stone-300 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl p-4 md:p-5">
+        <div className="bg-gradient-to-br from-teal-50 to-white rounded-2xl p-4 md:p-5 border border-teal-100">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {items.map((it) => (
               <div key={it.label} className="flex flex-col">
-                <span className="text-xs text-slate-500">{it.label}</span>
-                <span className="text-sm font-bold text-slate-900 mt-1 leading-6">
+                <span className="text-xs text-stone-500">{it.label}</span>
+                <span className="text-sm font-bold text-stone-900 mt-1 leading-6">
                   {it.value}
                 </span>
               </div>
@@ -98,7 +98,7 @@ export function Footer() {
                   <li key={l}>
                     <a
                       href="#"
-                      className="text-xs text-slate-400 hover:text-yellow-400 transition-colors"
+                      className="text-xs text-stone-400 hover:text-teal-400 transition-colors"
                     >
                       {l}
                     </a>
@@ -110,7 +110,7 @@ export function Footer() {
 
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <h3 className="text-white font-bold text-sm mb-3">درباره مالی‌یار</h3>
-            <p className="text-xs text-slate-400 leading-7">
+            <p className="text-xs text-stone-400 leading-7">
               مالی‌یار مرجعی کاربردی در حوزه مالیات و حسابداری برای فارسی‌زبانان
               است؛ مجموعه‌ای که دانش تخصصی را به راهکارهای عملی و قابل استفاده
               تبدیل می‌کند.
@@ -119,14 +119,14 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500 text-center md:text-right">
+          <p className="text-xs text-stone-500 text-center md:text-right">
             تمامی حقوق مادی و معنوی این وبسایت متعلق به مالی‌یار می‌باشد.
           </p>
           <div className="flex items-center gap-4 text-xs">
-            <a href="#" className="text-slate-400 hover:text-yellow-400 underline">
+            <a href="#" className="text-stone-400 hover:text-teal-600 underline">
               قوانین و مقررات
             </a>
-            <a href="#" className="text-slate-400 hover:text-yellow-400 underline">
+            <a href="#" className="text-stone-400 hover:text-teal-600 underline">
               تازه‌های سایت
             </a>
           </div>
@@ -150,17 +150,17 @@ export function FloatingButtons() {
       {showTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 left-5 z-50 grid place-items-center h-12 w-12 rounded-full bg-yellow-400 text-slate-900 shadow-lg hover:bg-yellow-500 transition-colors"
+          className="fixed bottom-5 left-5 z-50 grid place-items-center h-11 w-11 rounded-full bg-stone-900 text-white shadow-lg hover:bg-stone-800 transition-colors"
           aria-label="بازگشت به بالا"
         >
           <ArrowUp className="h-5 w-5" />
         </button>
       )}
       <button
-        className="fixed bottom-5 right-5 z-50 grid place-items-center h-12 w-12 rounded-full bg-yellow-400 text-slate-900 shadow-lg hover:bg-yellow-500 transition-colors"
+        className="fixed bottom-5 right-5 z-50 grid place-items-center h-14 w-14 rounded-full bg-teal-600 text-white shadow-xl hover:bg-teal-700 hover:scale-105 transition-all"
         aria-label="پشتیبانی"
       >
-        <MessageCircle className="h-5 w-5" />
+        <MessageCircle className="h-6 w-6" />
       </button>
     </>
   );

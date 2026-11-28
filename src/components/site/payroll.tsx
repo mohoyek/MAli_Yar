@@ -110,23 +110,23 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
     <div className="min-h-screen">
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-yellow-100/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <button
                 onClick={onGoHome}
-                className="text-sm text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 mb-4"
+                className="text-sm text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-4"
               >
                 <ArrowRight className="h-4 w-4" /> بازگشت به خانه
               </button>
-              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-3 py-1 rounded-full text-xs font-medium">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-500 ml-1" />
+              <Badge className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-3 py-1 rounded-full text-xs font-medium">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-700 ml-1" />
                 حقوق و دستمزد — بیمه + مالیات
               </Badge>
-              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                محاسبه <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">خالص دریاختی</mark> و هزینه کارفرما
+              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-stone-900 leading-tight">
+                محاسبه <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">خالص دریاختی</mark> و هزینه کارفرما
               </h1>
-              <p className="mt-4 text-slate-600 text-sm md:text-base max-w-2xl leading-7">
+              <p className="mt-4 text-stone-600 text-sm md:text-base max-w-2xl leading-7">
                 حقوق ناخالص ماهانه را وارد کنید تا سهم بیمه کارمند (۷٪)، سهم بیمه
                 کارفرما (۲۳٪)، مالیات حقوق (ماده ۸۴) و در نهایت خالص دریاختی و
                 هزینه کل کارفرما محاسبه شود.
@@ -136,7 +136,7 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
                   onClick={() =>
                     document.getElementById("calc")?.scrollIntoView({ behavior: "smooth" })
                   }
-                  className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-5"
+                  className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-5"
                 >
                   شروع محاسبه <ChevronLeft className="h-4 w-4 mr-1" />
                 </Button>
@@ -151,10 +151,10 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
 
       <section id="calc" className="pb-8 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
             <div className="grid md:grid-cols-[1fr_180px_180px] gap-4 items-end">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
+                <label className="block text-sm font-medium text-stone-700 mb-2">
                   حقوق ناخالص ماهانه (ریال)
                 </label>
                 <Input
@@ -166,7 +166,7 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">روزهای ماه</label>
+                <label className="block text-sm font-medium text-stone-700 mb-2">روزهای ماه</label>
                 <Select value={days} onValueChange={setDays}>
                   <SelectTrigger className="h-11">
                     <SelectValue />
@@ -179,7 +179,7 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
                 </Select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">سال</label>
+                <label className="block text-sm font-medium text-stone-700 mb-2">سال</label>
                 <Select value={year} onValueChange={setYear}>
                   <SelectTrigger className="h-11">
                     <SelectValue />
@@ -194,7 +194,7 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
             <div className="mt-5 flex flex-wrap gap-3">
               <Button
                 onClick={calculate}
-                className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-6"
+                className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-6"
               >
                 <Wallet className="h-4 w-4 ml-1" /> محاسبه حقوق و دستمزد
               </Button>
@@ -202,7 +202,7 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
                 پاک کردن
               </Button>
             </div>
-            <p className="mt-4 text-xs text-slate-500 leading-6 flex items-start gap-1">
+            <p className="mt-4 text-xs text-stone-500 leading-6 flex items-start gap-1">
               <Info className="h-4 w-4 shrink-0 mt-0.5" /> مفروضات ۱۴۰۵: حداقل دستمزد روزانه ۵٬۵۴۱٬۸۵۰ ریال، سقف بیمه ۷ برابر آن، سهم کارمند ۷٪ و کارفرما ۲۳٪. مالیات حقوق طبق پله‌های ماده ۸۴ از کل حقوق ناخالص محاسبه می‌شود.
             </p>
           </div>
@@ -221,9 +221,9 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
               <Stat label="هزینه کل کارفرما" value={faNum(result.employerCost)} unit="ریال" />
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h2 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-yellow-500" /> جزئیات بیمه و مبنای کسر
+            <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
+              <h2 className="font-bold text-stone-900 mb-4 flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-teal-700" /> جزئیات بیمه و مبنای کسر
               </h2>
               <div className="grid sm:grid-cols-2 gap-3 text-sm">
                 <Row label="حقوق مشمول بیمه (تا سقف)" value={`${faNum(result.insuredGross)} ریال`} />
@@ -232,11 +232,11 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
                 <Row label="نرخ مؤثر مالیات" value={faPercent(result.gross > 0 ? result.monthlyTax / result.gross : 0)} />
               </div>
               {result.aboveCap && (
-                <p className="mt-4 text-xs text-yellow-700 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2 leading-6">
+                <p className="mt-4 text-xs text-teal-700 bg-teal-50 border border-teal-100 rounded-lg px-3 py-2 leading-6">
                   حقوق این کارمند بالاتر از سقف بیمه ۱۴۰۵ است؛ حق بیمه فقط تا {faNum(result.capMonthly)} ریال (سقف ماهانه) محاسبه می‌شود.
                 </p>
               )}
-              <p className="mt-4 text-xs text-slate-500 leading-6">
+              <p className="mt-4 text-xs text-stone-500 leading-6">
                 خالص دریاختی = حقوق ناخالص − {faNumDec(result.employeeIns, 0)} (بیمه کارمند) − {faNumDec(result.monthlyTax, 0)} (مالیات) = {faNum(result.net)} ریال.
               </p>
             </div>
@@ -246,14 +246,14 @@ export function PayrollCalculator({ onGoHome }: { onGoHome: () => void }) {
 
       <section className="pb-12">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
-          <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-yellow-500" /> سوالات متداول
+          <h2 className="text-xl font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-teal-700" /> سوالات متداول
           </h2>
-          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-slate-200 px-4">
+          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-stone-200 px-4">
             {faqItems.map((f, i) => (
               <AccordionItem key={i} value={`i${i}`}>
                 <AccordionTrigger className="text-right text-sm font-medium">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-600 leading-7">{f.a}</AccordionContent>
+                <AccordionContent className="text-sm text-stone-600 leading-7">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -277,18 +277,18 @@ function Stat({
   return (
     <div
       className={`rounded-2xl border p-4 ${
-        accent ? "bg-yellow-50 border-yellow-200" : "bg-white border-slate-200"
+        accent ? "bg-teal-50 border-teal-100" : "bg-white border-stone-200"
       }`}
     >
-      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-xs text-stone-500">{label}</div>
       <div
         className={`mt-1 text-lg md:text-xl font-extrabold tabular-nums ${
-          accent ? "text-yellow-800" : "text-slate-900"
+          accent ? "text-teal-800" : "text-stone-900"
         }`}
       >
         {value}
       </div>
-      {unit && <div className="text-[10px] text-slate-400 mt-0.5">{unit}</div>}
+      {unit && <div className="text-[10px] text-stone-400 mt-0.5">{unit}</div>}
     </div>
   );
 }
@@ -296,8 +296,8 @@ function Stat({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-2 py-1">
-      <span className="text-slate-500">{label}</span>
-      <span className="font-bold tabular-nums text-slate-900">{value}</span>
+      <span className="text-stone-500">{label}</span>
+      <span className="font-bold tabular-nums text-stone-900">{value}</span>
     </div>
   );
 }

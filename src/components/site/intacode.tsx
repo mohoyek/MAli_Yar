@@ -109,23 +109,23 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
     <div className="min-h-screen">
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-yellow-100/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <button
                 onClick={onGoHome}
-                className="text-sm text-slate-500 hover:text-slate-900 inline-flex items-center gap-1 mb-4"
+                className="text-sm text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-4"
               >
                 <ArrowRight className="h-4 w-4" /> بازگشت به خانه
               </button>
-              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-3 py-1 rounded-full text-xs font-medium">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-500 ml-1" />
+              <Badge className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-3 py-1 rounded-full text-xs font-medium">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-700 ml-1" />
                 مرجع کامل — جدول اینتاکد و ضرایب سود فعالیت (۱۴۰۲-۱۴۰۴)
               </Badge>
-              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                جدول کامل <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">اینتاکد</mark> و ضرایب سود فعالیت (۱۴۰۲-۱۴۰۴)
+              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-stone-900 leading-tight">
+                جدول کامل <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">اینتاکد</mark> و ضرایب سود فعالیت (۱۴۰۲-۱۴۰۴)
               </h1>
-              <p className="mt-4 text-slate-600 text-sm md:text-base max-w-2xl leading-7">
+              <p className="mt-4 text-stone-600 text-sm md:text-base max-w-2xl leading-7">
                 داده‌های کامل ضریب سود فعالیت (اینتاکد) برای سال‌های عملکرد ۱۴۰۲ تا ۱۴۰۴ —
                 شامل {faNum(INTACODE_COUNT)} کد فعالیت در ۳ بخش تولید، بازرگانی و خدمات.
                 با انتخابگر سال و فیلتر بخش، کد فعالیت، نسبت سود فعالیت و سود ناویژه را جستجو کنید.
@@ -142,11 +142,11 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
 
       <section id="calc" className="pb-8 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
             {/* Search */}
             <div className="flex flex-col md:flex-row gap-3 md:items-center">
               <div className="relative flex-1">
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
                 <Input
                   value={query}
                   onChange={(e) => onSearchChange(e.target.value)}
@@ -158,15 +158,15 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
 
             {/* Year selector */}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-500 ml-1">سال عملکرد:</span>
+              <span className="text-xs text-stone-500 ml-1">سال عملکرد:</span>
               {INTACODE_YEARS.map((y) => (
                 <button
                   key={y}
                   onClick={() => onYearChange(y)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                     year === y
-                      ? "bg-slate-900 text-yellow-400 border-slate-900"
-                      : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
+                      ? "bg-stone-900 text-teal-600 border-slate-900"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-slate-400"
                   }`}
                 >
                   {y} ({faNum(INTACODE_YEAR_COUNTS[y] ?? 0)})
@@ -180,8 +180,8 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                 onClick={() => onSectorChange("")}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                   sector === ""
-                    ? "bg-yellow-400 text-slate-900 border-yellow-400"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-yellow-300"
+                    ? "bg-teal-600 text-white border-teal-600"
+                    : "bg-white text-stone-600 border-stone-200 hover:border-teal-200"
                 }`}
               >
                 همه بخش‌ها ({faNum(yearCount)})
@@ -192,8 +192,8 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                   onClick={() => onSectorChange(s)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                     sector === s
-                      ? "bg-yellow-400 text-slate-900 border-yellow-400"
-                      : "bg-white text-slate-600 border-slate-200 hover:border-yellow-300"
+                      ? "bg-teal-600 text-white border-teal-600"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-teal-200"
                   }`}
                 >
                   {s} ({faNum(sectorCounts[s] ?? 0)})
@@ -202,7 +202,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
             </div>
 
             {/* Results count */}
-            <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+            <div className="mt-4 flex items-center justify-between text-xs text-stone-500">
               <span>
                 {faNum(filtered.length)} فعالیت — صفحه {faNum(currentPage)} از {faNum(totalPages || 1)}
               </span>
@@ -211,7 +211,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                   <button
                     onClick={() => setPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage <= 1}
-                    className="grid place-items-center h-8 w-8 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="grid place-items-center h-8 w-8 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -219,7 +219,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                   <button
                     onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage >= totalPages}
-                    className="grid place-items-center h-8 w-8 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="grid place-items-center h-8 w-8 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -228,9 +228,9 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
             </div>
 
             {/* Table */}
-            <div className="mt-2 overflow-x-auto rounded-xl border border-slate-200">
+            <div className="mt-2 overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-slate-500 text-xs">
+                <thead className="bg-stone-50 text-stone-500 text-xs">
                   <tr>
                     <th className="text-right px-3 py-3 font-medium whitespace-nowrap">کد یونیک</th>
                     <th className="text-right px-3 py-3 font-medium">شرح فعالیت</th>
@@ -241,33 +241,33 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {pageEntries.map((e) => (
-                    <tr key={e.code} className="hover:bg-yellow-50/40">
-                      <td className="px-3 py-2.5 text-slate-500 tabular-nums text-xs whitespace-nowrap" dir="ltr">{e.code}</td>
-                      <td className="px-3 py-2.5 text-slate-800 text-xs leading-5">{e.title}</td>
-                      <td className="px-3 py-2.5 text-slate-600 text-xs whitespace-nowrap">{e.sector}</td>
+                    <tr key={e.code} className="hover:bg-teal-50/40">
+                      <td className="px-3 py-2.5 text-stone-500 tabular-nums text-xs whitespace-nowrap" dir="ltr">{e.code}</td>
+                      <td className="px-3 py-2.5 text-stone-800 text-xs leading-5">{e.title}</td>
+                      <td className="px-3 py-2.5 text-stone-600 text-xs whitespace-nowrap">{e.sector}</td>
                       <td className="px-3 py-2.5 text-left">
                         {e.coefficient != null ? (
-                          <span className="inline-block px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-xs font-bold tabular-nums">
+                          <span className="inline-block px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold tabular-nums">
                             {faNumDec(e.coefficient, 2)}
                           </span>
                         ) : (
-                          <span className="text-slate-300 text-xs">—</span>
+                          <span className="text-stone-300 text-xs">—</span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 text-left">
                         {e.grossCoefficient != null ? (
-                          <span className="inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium tabular-nums">
+                          <span className="inline-block px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 text-xs font-medium tabular-nums">
                             {faNumDec(e.grossCoefficient, 2)}
                           </span>
                         ) : (
-                          <span className="text-slate-300 text-xs">—</span>
+                          <span className="text-stone-300 text-xs">—</span>
                         )}
                       </td>
                     </tr>
                   ))}
                   {pageEntries.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-slate-400 text-sm">
+                      <td colSpan={5} className="px-4 py-8 text-center text-stone-400 text-sm">
                         نتیجه‌ای یافت نشد — عبارت دیگری را امتحان کنید.
                       </td>
                     </tr>
@@ -278,7 +278,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
 
             {/* Pagination footer */}
             {filtered.length > ENTRIES_PER_PAGE && (
-              <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <div className="mt-3 flex items-center justify-between text-xs text-stone-500">
                 <span>
                   نمایش {faNum(start + 1)} تا {faNum(Math.min(start + ENTRIES_PER_PAGE, filtered.length))} از {faNum(filtered.length)}
                 </span>
@@ -286,7 +286,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                   <button
                     onClick={() => setPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage <= 1}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs"
                   >
                     قبلی
                   </button>
@@ -294,7 +294,7 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
                   <button
                     onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage >= totalPages}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs"
+                    className="px-3 py-1.5 rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs"
                   >
                     بعدی
                   </button>
@@ -303,15 +303,15 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
             )}
 
             {/* Note */}
-            <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4">
-              <p className="text-xs text-slate-600 leading-6 flex items-start gap-1">
-                <Info className="h-4 w-4 shrink-0 mt-0.5 text-yellow-600" /> {INTACODE_NOTE}
+            <div className="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4">
+              <p className="text-xs text-stone-600 leading-6 flex items-start gap-1">
+                <Info className="h-4 w-4 shrink-0 mt-0.5 text-teal-600" /> {INTACODE_NOTE}
               </p>
               <a
                 href="https://www.tax.gov.ir/action/do/listintacode"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-yellow-700 hover:text-yellow-800"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-800"
               >
                 <Table2 className="h-3.5 w-3.5" />
                 استعلام جدول کامل در سازمان امور مالیاتی کشور
@@ -325,14 +325,14 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
       {/* FAQ */}
       <section className="pb-12">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
-          <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-yellow-500" /> سوالات متداول
+          <h2 className="text-xl font-extrabold text-stone-900 mb-4 flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-teal-700" /> سوالات متداول
           </h2>
-          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-slate-200 px-4">
+          <Accordion type="single" collapsible className="bg-white rounded-2xl border border-stone-200 px-4">
             {faqItems.map((f, i) => (
               <AccordionItem key={i} value={`i${i}`}>
                 <AccordionTrigger className="text-right text-sm font-medium">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-600 leading-7">{f.a}</AccordionContent>
+                <AccordionContent className="text-sm text-stone-600 leading-7">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -345,8 +345,8 @@ export function IntacodeView({ onGoHome }: { onGoHome: () => void }) {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-2xl font-extrabold text-yellow-500 tabular-nums">{value}</span>
-      <span className="text-xs text-slate-500 leading-5 max-w-[120px]">{label}</span>
+      <span className="text-2xl font-extrabold text-teal-700 tabular-nums">{value}</span>
+      <span className="text-xs text-stone-500 leading-5 max-w-[120px]">{label}</span>
     </div>
   );
 }

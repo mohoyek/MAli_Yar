@@ -363,20 +363,20 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
       {/* Hero */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 bg-yellow-100/50 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10 relative overflow-hidden">
+            <div className="absolute -top-20 -left-20 w-64 h-64 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
-              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100 px-3 py-1 rounded-full text-xs font-medium">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-yellow-500 ml-1" />
+              <Badge className="bg-teal-50 text-teal-800 border-teal-100 hover:bg-teal-50 px-3 py-1 rounded-full text-xs font-medium">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-700 ml-1" />
                 در چند ثانیه بفهم کدام روش مالیاتی برایت ارزان‌تر است
               </Badge>
-              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
+              <h1 className="mt-4 text-3xl md:text-4xl font-extrabold text-stone-900 leading-tight">
                 مقایسه مالیات اظهارنامه و{" "}
-                <mark className="bg-yellow-300 text-slate-900 px-2 rounded-md">
+                <mark className="bg-teal-200 text-stone-900 px-2 rounded-md">
                   تبصره ۱۰۰
                 </mark>
               </h1>
-              <p className="mt-4 text-slate-600 text-sm md:text-base max-w-2xl leading-7">
+              <p className="mt-4 text-stone-600 text-sm md:text-base max-w-2xl leading-7">
                 فروش، هزینه و عنوان شغل را وارد کنید تا مالیات روش اظهارنامه و
                 روش تبصره ۱۰۰ کنار هم و پله‌به‌پله محاسبه شود و ببینید کدام روش
                 برای شما کم‌هزینه‌تر است.
@@ -387,7 +387,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                     .getElementById("calculator-form")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="mt-6 bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-5"
+                className="mt-6 bg-teal-600 text-white hover:bg-teal-700 rounded-full px-5"
               >
                 شروع محاسبه
                 <ChevronLeft className="h-4 w-4 mr-1" />
@@ -429,8 +429,8 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                   }
                   className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                     active
-                      ? "bg-yellow-400 text-slate-900 border-yellow-400 shadow-sm"
-                      : "bg-white text-slate-600 border-slate-200 hover:border-yellow-300 hover:text-slate-900"
+                      ? "bg-teal-600 text-white border-teal-600 shadow-sm"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-teal-200 hover:text-stone-900"
                   }`}
                 >
                   {t}
@@ -444,11 +444,11 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
       {/* Calculator */}
       <section id="calculator-form" className="py-6">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
-            <h2 className="text-xl font-extrabold text-slate-900">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
+            <h2 className="text-xl font-extrabold text-stone-900">
               مقایسه مالیات اظهارنامه و تبصره ۱۰۰
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               اطلاعات پایه پرونده عملکرد خود را وارد کنید.
             </p>
 
@@ -541,20 +541,20 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button
                 onClick={calculate}
-                className="bg-yellow-400 text-slate-900 hover:bg-yellow-500 rounded-full px-6 h-11 font-bold"
+                className="bg-teal-600 text-white hover:bg-teal-700 rounded-full px-6 h-11 font-bold"
               >
                 <Calculator className="h-4 w-4 ml-1" />
                 محاسبه نتیجه
               </Button>
-              <p className="text-xs text-slate-500 flex items-center gap-1">
+              <p className="text-xs text-stone-500 flex items-center gap-1">
                 <Info className="h-3.5 w-3.5" />
                 فایل‌ها و لینک نتیجه بعد از محاسبه فعال می‌شوند
               </p>
             </div>
 
             {yearData.note && (
-              <div className="mt-5 flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-6">
-                <AlertCircle className="h-4 w-4 text-yellow-600 shrink-0 mt-0.5" />
+              <div className="mt-5 flex items-start gap-2 bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs text-stone-600 leading-6">
+                <AlertCircle className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
                 {yearData.note}
               </div>
             )}
@@ -568,13 +568,13 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
           <div
             className={`bg-white rounded-2xl border shadow-sm p-6 md:p-8 transition-opacity ${
               result
-                ? "border-slate-200"
-                : "border-slate-200/60 opacity-60 pointer-events-none select-none"
+                ? "border-stone-200"
+                : "border-stone-200/60 opacity-60 pointer-events-none select-none"
             }`}
             aria-hidden={!result}
           >
             <div className="flex items-center justify-between flex-wrap gap-3">
-              <h2 className="text-xl font-extrabold text-slate-900">
+              <h2 className="text-xl font-extrabold text-stone-900">
                 برگه نتیجه محاسبه
               </h2>
               <div className="flex items-center gap-2">
@@ -603,7 +603,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
             </div>
 
             {!result && (
-              <p className="mt-6 text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center">
+              <p className="mt-6 text-sm text-stone-500 bg-stone-50 border border-dashed border-slate-300 rounded-xl p-6 text-center">
                 برای مشاهده نتیجه، ابتدا فرم بالا را تکمیل و روی «محاسبه نتیجه»
                 بزنید.
               </p>
@@ -611,26 +611,26 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
 
             {result && resultTab === "sheet" && rows && (
               <div className="mt-6">
-                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                <div className="rounded-xl border border-stone-200 overflow-hidden">
                   {rows.map((r, i) => (
                     <div
                       key={i}
                       className={`flex items-center justify-between gap-4 px-4 py-3 ${
-                        i % 2 === 0 ? "bg-white" : "bg-slate-50/60"
-                      } ${r.bold ? "border-y border-yellow-200 bg-yellow-50/70" : ""}`}
+                        i % 2 === 0 ? "bg-white" : "bg-stone-50/60"
+                      } ${r.bold ? "border-y border-teal-100 bg-teal-50/70" : ""}`}
                     >
                       <span
                         className={`text-sm leading-6 ${
                           r.bold
-                            ? "font-extrabold text-slate-900"
-                            : "text-slate-700"
+                            ? "font-extrabold text-stone-900"
+                            : "text-stone-700"
                         }`}
                       >
                         {r.label}
                       </span>
                       <span
                         className={`text-sm font-bold shrink-0 tabular-nums ${
-                          r.bold ? "text-slate-900" : "text-slate-700"
+                          r.bold ? "text-stone-900" : "text-stone-700"
                         }`}
                       >
                         {faNum(r.value)} ریال
@@ -639,19 +639,19 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                   ))}
 
                   {/* Saving + verdict */}
-                  <div className="px-4 py-3 bg-slate-50/60 flex items-center justify-between gap-4">
-                    <span className="text-sm text-slate-700">
+                  <div className="px-4 py-3 bg-stone-50/60 flex items-center justify-between gap-4">
+                    <span className="text-sm text-stone-700">
                       صرفه‌جویی با انتخاب روش بهتر
                     </span>
                     <span className="text-sm font-bold tabular-nums text-emerald-700">
                       {faNum(result.saving)} ریال
                     </span>
                   </div>
-                  <div className="px-4 py-3 flex items-center justify-between gap-4 border-y border-yellow-200 bg-yellow-50/70">
-                    <span className="text-sm font-extrabold text-slate-900">
+                  <div className="px-4 py-3 flex items-center justify-between gap-4 border-y border-teal-100 bg-teal-50/70">
+                    <span className="text-sm font-extrabold text-stone-900">
                       روش پیشنهادی (کم‌هزینه‌تر)
                     </span>
-                    <Badge className="bg-yellow-400 text-slate-900 hover:bg-yellow-400 rounded-full px-3">
+                    <Badge className="bg-teal-600 text-white hover:bg-teal-600 rounded-full px-3">
                       {result.better === "ehtar"
                         ? "اظهارنامه"
                         : result.better === "tabsare"
@@ -659,8 +659,8 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                           : "هر دو برابر"}
                     </Badge>
                   </div>
-                  <div className="px-4 py-3 bg-slate-50/60 flex items-center justify-between gap-4">
-                    <span className="text-sm text-slate-700">
+                  <div className="px-4 py-3 bg-stone-50/60 flex items-center justify-between gap-4">
+                    <span className="text-sm text-stone-700">
                       وضعیت سقف فروش تبصره ۱۰۰
                     </span>
                     <span
@@ -677,7 +677,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs text-slate-500 leading-6 flex items-start gap-1.5">
+                <p className="mt-4 text-xs text-stone-500 leading-6 flex items-start gap-1.5">
                   <Info className="h-4 w-4 shrink-0 mt-0.5" />
                   محاسبات بر مبنای معافیت ماده ۱۰۱ و نرخ‌های پلکانی ماده ۱۳۱
                   سال {toFaDigits(result.year)} انجام شده
@@ -692,7 +692,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
             )}
 
             {result && resultTab === "excel" && (
-              <p className="mt-6 text-sm text-slate-600">
+              <p className="mt-6 text-sm text-stone-600">
                 فایل اکسل برگه نتیجه دانلود شد. برای دانلود مجدد، دوباره روی
                 «خروجی اکسل» بزنید.
               </p>
@@ -705,11 +705,11 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
       <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-8">
-            <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 px-3 py-1 rounded-full text-xs">
+            <Badge className="bg-teal-50 text-teal-800 border-teal-100 px-3 py-1 rounded-full text-xs">
               <HelpCircle className="h-3.5 w-3.5 ml-1" />
               سوالات متداول
             </Badge>
-            <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-slate-900">
+            <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-stone-900">
               پاسخ پرسش‌های رایج درباره این محاسبه
             </h2>
           </div>
@@ -719,22 +719,22 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                 key={i}
                 type="single"
                 collapsible
-                className="bg-white rounded-xl border border-slate-200 px-4"
+                className="bg-white rounded-xl border border-stone-200 px-4"
               >
                 <AccordionItem value={`q-${i}`} className="border-0">
                   <AccordionTrigger className="text-right hover:no-underline py-5">
                     <div className="flex items-center gap-3 text-right">
-                      <span className="grid place-items-center h-8 w-8 rounded-lg bg-yellow-400 text-slate-900 text-xs font-extrabold shrink-0">
+                      <span className="grid place-items-center h-8 w-8 rounded-lg bg-teal-600 text-white text-xs font-extrabold shrink-0">
                         {(i + 1).toLocaleString("fa-IR", {
                           minimumIntegerDigits: 2,
                         })}
                       </span>
-                      <span className="font-bold text-slate-900 text-sm leading-6">
+                      <span className="font-bold text-stone-900 text-sm leading-6">
                         {faq.q}
                       </span>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="text-slate-600 text-sm leading-7 pb-5">
+                  <AccordionContent className="text-stone-600 text-sm leading-7 pb-5">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>
@@ -747,19 +747,19 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
       {/* Explanations */}
       <section className="py-6">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-10">
-            <Badge className="bg-slate-100 text-slate-700 border-slate-200 px-3 py-1 rounded-full text-xs">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-10">
+            <Badge className="bg-stone-100 text-stone-700 border-stone-200 px-3 py-1 rounded-full text-xs">
               <Sparkles className="h-3.5 w-3.5 ml-1" />
               توضیحات تکمیلی
             </Badge>
-            <h2 className="mt-3 text-2xl font-extrabold text-slate-900">
+            <h2 className="mt-3 text-2xl font-extrabold text-stone-900">
               راهنمای کامل این محاسبه
             </h2>
-            <h3 className="mt-6 text-lg font-bold text-slate-900">
+            <h3 className="mt-6 text-lg font-bold text-stone-900">
               مقایسه مالیات اظهارنامه و تبصره ۱۰۰؛ کدام روش برای شما ارزان‌تر
               است؟
             </h3>
-            <p className="mt-3 text-slate-600 text-sm leading-8">
+            <p className="mt-3 text-stone-600 text-sm leading-8">
               خیلی از صاحبان کسب‌وکار کوچک نمی‌دانند باید مالیات‌شان را با{" "}
               <b>اظهارنامه عملکرد</b> بدهند یا از <b>تبصره ماده ۱۰۰</b> استفاده
               کنند. این دو روش از دو مسیر متفاوت به مالیات می‌رسند و گاهی
@@ -767,27 +767,27 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
               اطلاعات حساب می‌کند و کنار هم می‌گذارد.
             </p>
 
-            <h3 className="mt-6 text-lg font-bold text-slate-900">
+            <h3 className="mt-6 text-lg font-bold text-stone-900">
               تفاوت دو روش در یک نگاه
             </h3>
             <div className="mt-3 grid md:grid-cols-2 gap-4">
-              <div className="rounded-xl border border-slate-200 p-5 bg-slate-50/60">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-yellow-600" />
+              <div className="rounded-xl border border-stone-200 p-5 bg-stone-50/60">
+                <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-teal-600" />
                   روش اظهارنامه
                 </h4>
-                <p className="mt-2 text-sm text-slate-600 leading-7">
+                <p className="mt-2 text-sm text-stone-600 leading-7">
                   مالیات را روی سود واقعی می‌بندد؛ یعنی فروش منهای هزینه‌های
                   قابل قبول. اگر هزینه‌های مستند زیادی دارید، معمولاً این روش
                   به نفع شماست.
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 p-5 bg-slate-50/60">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <Calculator className="h-4 w-4 text-yellow-600" />
+              <div className="rounded-xl border border-stone-200 p-5 bg-stone-50/60">
+                <h4 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+                  <Calculator className="h-4 w-4 text-teal-600" />
                   روش تبصره ۱۰۰
                 </h4>
-                <p className="mt-2 text-sm text-slate-600 leading-7">
+                <p className="mt-2 text-sm text-stone-600 leading-7">
                   کاری به هزینه ندارد؛ فروش را در ضریب سود فعالیت (اینتاکد)
                   شغل شما ضرب می‌کند و سود را برآورد می‌کند. اگر ضریب شغل‌تان
                   پایین باشد یا هزینه مستند کمی داشته باشید، این روش معمولاً
@@ -796,10 +796,10 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
               </div>
             </div>
 
-            <h3 className="mt-6 text-lg font-bold text-slate-900">
+            <h3 className="mt-6 text-lg font-bold text-stone-900">
               در هر دو روش، سه مرحله مشترک است
             </h3>
-            <ol className="mt-3 list-decimal list-inside space-y-2 text-sm text-slate-600 leading-7 pr-1">
+            <ol className="mt-3 list-decimal list-inside space-y-2 text-sm text-stone-600 leading-7 pr-1">
               <li>
                 رسیدن به درآمد مشمول (در اظهارنامه: فروش منهای هزینه؛ در
                 تبصره ۱۰۰: فروش ضربدر ضریب اینتاکد).
@@ -812,22 +812,22 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
               </li>
             </ol>
 
-            <h3 className="mt-6 text-lg font-bold text-slate-900">
+            <h3 className="mt-6 text-lg font-bold text-stone-900">
               چند نکته مهم
             </h3>
             <div className="mt-3 space-y-3">
-              <div className="flex items-start gap-2 text-sm text-slate-600 leading-7">
+              <div className="flex items-start gap-2 text-sm text-stone-600 leading-7">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-1" />
                 <p>
-                  <b className="text-slate-900">سال را درست انتخاب کنید؛</b>{" "}
+                  <b className="text-stone-900">سال را درست انتخاب کنید؛</b>{" "}
                   معافیت ماده ۱۰۱ و سقف پله‌های ماده ۱۳۱ هر سال با قانون بودجه
                   عوض می‌شود.
                 </p>
               </div>
-              <div className="flex items-start gap-2 text-sm text-slate-600 leading-7">
-                <AlertCircle className="h-4 w-4 text-yellow-600 shrink-0 mt-1" />
+              <div className="flex items-start gap-2 text-sm text-stone-600 leading-7">
+                <AlertCircle className="h-4 w-4 text-teal-600 shrink-0 mt-1" />
                 <p>
-                  <b className="text-slate-900">
+                  <b className="text-stone-900">
                     ارزان‌تر بودن، به معنی مجاز بودن نیست؛
                   </b>{" "}
                   استفاده از تبصره ۱۰۰ شرط دارد، مثل فروش زیر سقف اعلامی و نبود
@@ -837,7 +837,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
               </div>
             </div>
 
-            <p className="mt-5 text-xs text-slate-500 leading-7 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <p className="mt-5 text-xs text-stone-500 leading-7 bg-stone-50 border border-stone-200 rounded-xl p-4">
               مبنای قانونی: مواد ۹۵ تا ۱۰۱، تبصره ماده ۱۰۰ و ماده ۱۳۱ قانون
               مالیات‌های مستقیم و احکام مالیاتی قانون بودجه سالانه. ضرایب فهرست
               مشاغل تقریبی است؛ ضریب رسمی را از جدول اینتاکد سازمان امور
@@ -850,14 +850,14 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
       {/* Comments */}
       <section className="py-6 pb-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+          <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
             <div className="flex items-center justify-between flex-wrap gap-3">
-              <h2 className="text-lg font-extrabold text-slate-900">نظرات</h2>
-              <Badge className="bg-slate-100 text-slate-700 border-slate-200 rounded-full px-3">
+              <h2 className="text-lg font-extrabold text-stone-900">نظرات</h2>
+              <Badge className="bg-stone-100 text-stone-700 border-stone-200 rounded-full px-3">
                 ۰ دیدگاه
               </Badge>
             </div>
-            <div className="mt-4 text-sm text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-8 text-center">
+            <div className="mt-4 text-sm text-stone-500 bg-stone-50 border border-dashed border-slate-300 rounded-xl p-8 text-center">
               هنوز دیدگاهی ثبت نشده است. اولین نفر باشید!
             </div>
             <div className="mt-4 flex justify-center">
@@ -870,7 +870,7 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
                   })
                 }
                 variant="outline"
-                className="rounded-full border-slate-300 text-slate-700 hover:bg-yellow-50 hover:border-yellow-400"
+                className="rounded-full border-slate-300 text-stone-700 hover:bg-teal-50 hover:border-teal-600"
               >
                 <BadgeCheck className="h-4 w-4 ml-1" />
                 ثبت دیدگاه
@@ -900,11 +900,11 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-stone-700">
         {label}
         {required && <span className="text-red-500"> *</span>}
         {hint && (
-          <span className="text-[11px] font-normal text-slate-400 mr-1">
+          <span className="text-[11px] font-normal text-stone-400 mr-1">
             ({hint})
           </span>
         )}
@@ -930,8 +930,8 @@ function ResultTabButton({
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-colors border ${
         active
-          ? "bg-slate-900 text-white border-slate-900"
-          : "bg-white text-slate-600 border-slate-200 hover:border-yellow-400 hover:text-slate-900"
+          ? "bg-stone-900 text-white border-slate-900"
+          : "bg-white text-stone-600 border-stone-200 hover:border-teal-600 hover:text-stone-900"
       }`}
     >
       {icon}
@@ -961,12 +961,12 @@ function AnalysisPanel({ result }: { result: Result }) {
 
   return (
     <div className="mt-6 space-y-4">
-      <div className="rounded-xl border border-yellow-200 bg-yellow-50/70 p-5">
-        <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
+      <div className="rounded-xl border border-teal-100 bg-teal-50/70 p-5">
+        <h3 className="font-extrabold text-stone-900 flex items-center gap-2">
           <BadgeCheck className="h-5 w-5 text-emerald-600" />
           جمع‌بندی: روش پیشنهادی شما «{cheaper}» است
         </h3>
-        <p className="mt-2 text-sm text-slate-700 leading-7">{reason}</p>
+        <p className="mt-2 text-sm text-stone-700 leading-7">{reason}</p>
         <p className="mt-2 text-sm font-bold text-emerald-700">
           صرفه‌جویی تقریبی: {faNum(result.saving)} ریال
         </p>
@@ -991,11 +991,11 @@ function AnalysisPanel({ result }: { result: Result }) {
         />
       </div>
 
-      <div className="rounded-xl border border-slate-200 p-5">
-        <h4 className="font-bold text-slate-900 text-sm mb-2">
+      <div className="rounded-xl border border-stone-200 p-5">
+        <h4 className="font-bold text-stone-900 text-sm mb-2">
           سه مرحله محاسبه (مشترک در هر دو روش)
         </h4>
-        <ol className="list-decimal list-inside space-y-1.5 text-sm text-slate-600 leading-7">
+        <ol className="list-decimal list-inside space-y-1.5 text-sm text-stone-600 leading-7">
           <li>
             درآمد مشمول: اظهارنامه {faNum(result.ehtar.taxable)} ریال / تبصره
             ۱۰۰ {faNum(result.tabsare.taxable)} ریال
@@ -1006,7 +1006,7 @@ function AnalysisPanel({ result }: { result: Result }) {
             ریال / تبصره ۱۰۰ {faNum(result.tabsare.tax.total)} ریال
           </li>
         </ol>
-        <p className="mt-3 text-xs text-slate-500 leading-6 flex items-start gap-1.5">
+        <p className="mt-3 text-xs text-stone-500 leading-6 flex items-start gap-1.5">
           <Info className="h-4 w-4 shrink-0 mt-0.5" />
           این تحلیل آموزشی است و جایگزین بررسی تخصصی پرونده نیست؛ برای
           پرونده‌های حساس با مشاور مالیاتی مشورت کنید.
@@ -1018,9 +1018,9 @@ function AnalysisPanel({ result }: { result: Result }) {
 
 function MiniStat({ title, value }: { title: string; value: string }) {
   return (
-    <div className="bg-slate-900 rounded-xl p-4">
-      <span className="text-xs text-slate-300 block">{title}</span>
-      <span className="text-sm font-extrabold text-yellow-400 mt-1 block">
+    <div className="bg-stone-900 rounded-xl p-4">
+      <span className="text-xs text-stone-300 block">{title}</span>
+      <span className="text-sm font-extrabold text-teal-600 mt-1 block">
         {value}
       </span>
     </div>

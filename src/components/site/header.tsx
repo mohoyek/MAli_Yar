@@ -2,6 +2,7 @@
 
 import { Scale, ChevronLeft, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SITE, phoneHref } from "@/lib/site-config";
 
 const NAV: { label: string; section?: string }[] = [
   { label: "خانه", section: undefined },
@@ -47,20 +48,22 @@ export function Header({ onHome }: { onHome: (section?: string) => void }) {
           </nav>
 
           <div className="flex items-center gap-3 mr-auto">
-            <a
-              href="tel:02100000000"
-              className="hidden sm:flex items-center gap-2 group"
-            >
-              <span className="grid place-items-center h-9 w-9 rounded-full bg-teal-50 text-teal-700 group-hover:bg-teal-100 transition-colors">
-                <Phone className="h-4 w-4" />
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-[10px] text-stone-500">مشاوره رایگان</span>
-                <span dir="ltr" className="text-sm font-bold text-stone-900">
-                  ۰۲۱-۰۰۰۰۰۰۰۰
+            {SITE.contact.phoneDisplay && (
+              <a
+                href={phoneHref}
+                className="hidden sm:flex items-center gap-2 group"
+              >
+                <span className="grid place-items-center h-9 w-9 rounded-full bg-teal-50 text-teal-700 group-hover:bg-teal-100 transition-colors">
+                  <Phone className="h-4 w-4" />
                 </span>
-              </span>
-            </a>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[10px] text-stone-500">مشاوره رایگان</span>
+                  <span dir="ltr" className="text-sm font-bold text-stone-900">
+                    {SITE.contact.phoneDisplay}
+                  </span>
+                </span>
+              </a>
+            )}
             <Button
               onClick={() => onHome("contact")}
               size="sm"

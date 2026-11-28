@@ -42,39 +42,72 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
+import { SITE, phoneHref } from "@/lib/site-config";
 
 export type Tool = "compare" | "salary-tax" | "payroll" | "check-due" | "intacode" | "declaration" | "laws";
 
-const services = [
+/**
+ * هر خدمت بج و متن CTA مخصوص خودش را دارد تا کاربر از همان کارت بفهمد
+ * با چه نوع خدمتی (رایگان/قراردادی/پرونده‌ای) طرف است؛ formValue همان
+ * مقداری است که در فرم تماس پیش‌انتخاب می‌شود.
+ */
+const services: {
+  icon: typeof Receipt;
+  title: string;
+  desc: string;
+  badge: string;
+  featured?: boolean;
+  cta: string;
+  formValue: string;
+}[] = [
   {
     icon: Receipt,
     title: "خدمات مالیاتی",
     desc: "تهیه و ارسال اظهارنامه‌های مالیاتی، پیگیری پرونده‌ها و رسیدگی به اعتراضات مالیاتی شخصی و شرکتی.",
+    badge: "قرارداد پرونده‌ای",
+    cta: "ثبت درخواست رسیدگی",
+    formValue: "tax",
   },
   {
     icon: BookOpen,
     title: "خدمات حسابداری",
     desc: "انجام حسابداری ماهانه، تدوین صورت‌های مالی، حسابداری مالیاتی و سامانه مودیان برای کسب‌وکارها.",
+    badge: "قرارداد ماهانه",
+    cta: "درخواست قرارداد ماهانه",
+    formValue: "accounting",
   },
   {
     icon: ShieldCheck,
     title: "خدمات بیمه تأمین اجتماعی",
     desc: "محاسبه و ارسال لیست بیمه، مفاصاحساب ماده ۳۸، رسیدگی به اعتراضات سازمان تأمین اجتماعی.",
+    badge: "موردی یا ماهانه",
+    cta: "درخواست بررسی پرونده",
+    formValue: "insurance",
   },
   {
     icon: Lightbulb,
     title: "مشاوره مالیاتی",
     desc: "بررسی پرونده مالیاتی، برنامه‌ریزی مالیاتی و کاهش ریسک مالیاتی پیش از رسیدگی.",
+    badge: "جلسه اول رایگان",
+    featured: true,
+    cta: "رزرو مشاوره رایگان",
+    formValue: "advisory",
   },
   {
     icon: Scale,
     title: "وکیل مالیاتی",
     desc: "اعتراض به تشخیص مالیات، دفاع در کمیسیون‌های مالیاتی و دیوان عدالت اداری با وکیل تخصصی.",
+    badge: "دفاع پرونده‌ای",
+    cta: "درخواست وکالت",
+    formValue: "lawyer",
   },
   {
     icon: Gavel,
     title: "دادرس مالیاتی",
     desc: "اعطای اختیار به دادرس مالیاتی برای تعامل رسمی با سازمان امور مالیاتی و انجام اموال پرونده.",
+    badge: "نمایندگی رسمی",
+    cta: "درخواست اختیار دادرسی",
+    formValue: "attorney",
   },
 ];
 
@@ -163,17 +196,62 @@ const lawGroups: LawGroup[] = [
   },
 ];
 
-const aboutStats = [
+const heroStats = [
   { value: "+۱۵", label: "سال تجربه تخصصی" },
   { value: "+۱۲۰۰", label: "پرونده فعال" },
   { value: "٪۹۸", label: "رضایت موکلان" },
 ];
 
+/** تخصص‌های تیم — جایگزین آمار تکراری در بخش «درباره» */
+const aboutSpecialties = [
+  {
+    icon: Calculator,
+    title: "محاسبه و اظهارنامه",
+    desc: "برآورد مالیات، تهیه اظهارنامه عملکرد و ارزش افزوده",
+  },
+  {
+    icon: Gavel,
+    title: "دفاع و رسیدگی",
+    desc: "حضور در کمیسیون‌های مالیاتی و دیوان عدالت اداری",
+  },
+  {
+    icon: BookOpen,
+    title: "حسابداری ماهانه",
+    desc: "تنظیم دفاتر و صورت‌های مالی طبق استانداردها",
+  },
+  {
+    icon: ShieldCheck,
+    title: "بیمه و کار",
+    desc: "لیست بیمه، مفاصاحساب ماده ۳۸ و اختلافات کارگری",
+  },
+];
+
+/** اطلاعات تماس از پیکربندی مرکزی (src/lib/site-config.ts) */
 const contactInfo = [
-  { icon: Phone, label: "تلفن", value: "۰۲۱-۰۰۰۰۰۰۰۰", dir: "ltr" },
-  { icon: Mail, label: "ایمیل", value: "info@amintaraz.ir", dir: "ltr" },
-  { icon: MapPin, label: "آدرس", value: "تهران – بلوار اصلی، پلاک ۱۲۳", dir: "rtl" },
-  { icon: Clock, label: "ساعات کاری", value: "شنبه تا چهارشنبه، ۸ تا ۱۷:۳۰", dir: "rtl" },
+  ...(SITE.contact.phoneDisplay
+    ? [
+        {
+          icon: Phone,
+          label: "تلفن",
+          value: SITE.contact.phoneDisplay,
+          dir: "ltr" as const,
+          href: phoneHref,
+        },
+      ]
+    : []),
+  {
+    icon: Mail,
+    label: "ایمیل",
+    value: SITE.contact.email,
+    dir: "ltr" as const,
+    href: `mailto:${SITE.contact.email}`,
+  },
+  ...(SITE.contact.address
+    ? [{ icon: MapPin, label: "آدرس", value: SITE.contact.address, dir: "rtl" as const, href: undefined }] 
+    : []),
+  ...(SITE.contact.hours
+    ? [{ icon: Clock, label: "ساعات کاری", value: SITE.contact.hours, dir: "rtl" as const, href: undefined }]
+    : []),
 ];
 
 const faqItems = [
@@ -210,6 +288,12 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
       description: "کارشناسان ما به‌زودی با شما تماس می‌گیرند.",
     });
     setForm({ name: "", phone: "", service: "", message: "" });
+  }
+
+  /** با کلیک روی CTA کارت خدمت، همان خدمت در فرم تماس پیش‌انتخاب می‌شود */
+  function requestService(serviceValue: string) {
+    setForm((f) => ({ ...f, service: serviceValue }));
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
@@ -280,7 +364,7 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {aboutStats.map((s) => (
+                  {heroStats.map((s) => (
                     <div key={s.label} className="rounded-xl bg-stone-50 border border-stone-200 p-2.5 text-center">
                       <div className="text-base font-extrabold text-teal-700 tabular-nums leading-none">{s.value}</div>
                       <div className="mt-1 text-[9px] text-stone-500 leading-3">{s.label}</div>
@@ -303,17 +387,28 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
       <Section id="services" title="خدمات ما" subtitle="مجموعه کاملی از خدمات حسابداری، مالیاتی و بیمه برای کسب‌وکار شما">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
-            <div key={s.title} className="group bg-white rounded-2xl border border-stone-200 p-6 hover:border-teal-300 hover:shadow-md transition-all">
-              <div className="grid place-items-center h-12 w-12 rounded-xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors">
-                <s.icon className="h-6 w-6" />
+            <div key={s.title} className="group flex flex-col bg-white rounded-2xl border border-stone-200 p-6 hover:border-teal-300 hover:shadow-md transition-all">
+              <div className="flex items-start justify-between gap-3">
+                <div className="grid place-items-center h-12 w-12 rounded-xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <s.icon className="h-6 w-6" />
+                </div>
+                <span
+                  className={
+                    s.featured
+                      ? "rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-[10px] font-bold text-teal-700"
+                      : "rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[10px] font-bold text-stone-600"
+                  }
+                >
+                  {s.badge}
+                </span>
               </div>
               <h3 className="mt-4 font-bold text-stone-900">{s.title}</h3>
-              <p className="mt-2 text-sm text-stone-600 leading-7">{s.desc}</p>
+              <p className="mt-2 text-sm text-stone-600 leading-7 flex-1">{s.desc}</p>
               <button
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-                className="mt-4 text-sm font-medium text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
+                onClick={() => requestService(s.formValue)}
+                className="mt-4 self-start text-sm font-medium text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
               >
-                درخواست این خدمت <ArrowLeft className="h-3.5 w-3.5" />
+                {s.cta} <ArrowLeft className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}
@@ -361,7 +456,7 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
               </ul>
               {g.internalTool ? (
                 <button
-                  onClick={() => onOpenTool(g.internalTool, g.internalSection)}
+                  onClick={() => onOpenTool(g.internalTool!, g.internalSection)}
                   className="mt-4 text-xs font-medium text-teal-700 hover:text-teal-800 inline-flex items-center gap-1"
                 >
                   {g.linkLabel} <ArrowLeft className="h-3 w-3" />
@@ -405,11 +500,12 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
                 دریافت مشاوره رایگان <ChevronLeft className="h-4 w-4 mr-1" />
               </Button>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              {aboutStats.map((s) => (
-                <div key={s.label} className="rounded-2xl bg-stone-50 border border-stone-200 p-4 text-center">
-                  <div className="text-2xl font-extrabold text-teal-700 tabular-nums">{s.value}</div>
-                  <div className="mt-1 text-[11px] text-stone-500 leading-5">{s.label}</div>
+            <div className="grid grid-cols-2 gap-3">
+              {aboutSpecialties.map((sp) => (
+                <div key={sp.title} className="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+                  <sp.icon className="h-5 w-5 text-teal-700" />
+                  <h4 className="mt-2 text-sm font-bold text-stone-900">{sp.title}</h4>
+                  <p className="mt-1 text-xs text-stone-600 leading-5">{sp.desc}</p>
                 </div>
               ))}
             </div>
@@ -429,7 +525,17 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
                   </span>
                   <div className="flex flex-col">
                     <span className="text-xs text-stone-500">{c.label}</span>
-                    <span dir={c.dir} className="text-sm font-bold text-stone-900">{c.value}</span>
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        dir={c.dir}
+                        className="text-sm font-bold text-stone-900 hover:text-teal-700 transition-colors"
+                      >
+                        {c.value}
+                      </a>
+                    ) : (
+                      <span dir={c.dir} className="text-sm font-bold text-stone-900">{c.value}</span>
+                    )}
                   </div>
                 </div>
               ))}
@@ -458,8 +564,10 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
                 <SelectContent>
                   <SelectItem value="tax">خدمات مالیاتی</SelectItem>
                   <SelectItem value="accounting">خدمات حسابداری</SelectItem>
-                  <SelectItem value="insurance">خدمات بیمه</SelectItem>
+                  <SelectItem value="insurance">خدمات بیمه تأمین اجتماعی</SelectItem>
                   <SelectItem value="advisory">مشاوره مالیاتی</SelectItem>
+                  <SelectItem value="lawyer">وکیل مالیاتی</SelectItem>
+                  <SelectItem value="attorney">دادرس مالیاتی</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -480,7 +588,7 @@ export function HomeView({ onOpenTool }: { onOpenTool: (t: Tool, section?: strin
       </Section>
 
       {/* FAQ */}
-      <section className="py-12">
+      <section id="faq" className="py-12 scroll-mt-24">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
           <h2 className="text-xl md:text-2xl font-extrabold text-stone-900 mb-5 flex items-center gap-2">
             <HelpCircle className="h-5 w-5 text-teal-700" /> سوالات متداول

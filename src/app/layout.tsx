@@ -3,6 +3,7 @@ import { Vazirmatn, Markazi_Text, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/lib/theme-context";
+import { SITE } from "@/lib/site-config";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -25,8 +26,8 @@ const noto = Noto_Naskh_Arabic({
   weight: ["400", "500", "700"],
 });
 
-const SITE_URL = "https://amintaraz.ir";
-const SITE_NAME = "امین تراز حساب";
+const SITE_URL = SITE.url;
+const SITE_NAME = SITE.name;
 const SITE_TITLE = "امین تراز حساب | شرکت حسابداری و مالیاتی";
 const SITE_DESCRIPTION =
   "شرکت حسابداری و مالیاتی امین تراز حساب؛ خدمات تخصصی حسابداری، مالیاتی، بیمه و مشاوره مالیاتی همراه با ابزارهای رایگان محاسبه مالیات حقوق، حقوق و دستمزد، اظهارنامه عملکرد و ارزش افزوده، مقایسه مالیات عملکرد و ماده ۱۰۰ و راس‌گیری چک.";
@@ -157,14 +158,18 @@ const jsonLd = {
       foundingDate: "1384",
       areaServed: "IR",
       knowsLanguage: ["fa", "en"],
-      email: "info@amintaraz.ir",
-      telephone: "+98-21-00000000",
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "IR",
-        addressLocality: "تهران",
-        streetAddress: "بلوار اصلی، پلاک ۱۲۳",
-      },
+      email: SITE.contact.email,
+      ...(SITE.contact.phoneIntl ? { telephone: SITE.contact.phoneIntl } : {}),
+      ...(SITE.contact.addressShort
+        ? {
+            address: {
+              "@type": "PostalAddress",
+              addressCountry: "IR",
+              addressLocality: SITE.contact.city,
+              streetAddress: SITE.contact.addressShort,
+            },
+          }
+        : {}),
       sameAs: [
         "https://www.instagram.com/amintaraz",
         "https://www.linkedin.com/company/amintaraz",
@@ -190,7 +195,7 @@ const jsonLd = {
       name: SITE_NAME,
       image: `${SITE_URL}/og-image.png`,
       url: SITE_URL,
-      telephone: "+98-21-00000000",
+      ...(SITE.contact.phoneIntl ? { telephone: SITE.contact.phoneIntl } : {}),
       priceRange: "$$",
       address: {
         "@id": `${SITE_URL}/#organization`,

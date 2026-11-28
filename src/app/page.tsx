@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Header, Breadcrumb } from "@/components/site/header";
-import { Footer, FloatingButtons } from "@/components/site/footer";
+import { Footer, FloatingButtons, type FooterDest } from "@/components/site/footer";
 import { HomeView, type Tool } from "@/components/site/home";
 import { CompareCalculator } from "@/components/site/compare";
 import { SalaryTaxCalculator } from "@/components/site/salary-tax";
@@ -48,6 +48,12 @@ export default function Page() {
     window.scrollTo({ top: 0 });
   }
 
+  /** ناوبری فوتر: یا یکی از ابزارها را باز می‌کند یا به بخش صفحه اصلی اسکرول می‌کند */
+  function footerNavigate(dest: FooterDest) {
+    if (dest.tool) openTool(dest.tool, dest.section);
+    else if (dest.section) goHome(dest.section);
+  }
+
   const crumbs =
     view === "home"
       ? [{ label: "خانه" }]
@@ -76,7 +82,7 @@ export default function Page() {
           />
         )}
       </main>
-      <Footer />
+      <Footer onNavigate={footerNavigate} />
       <FloatingButtons />
       <AccessibilityWidget />
     </div>

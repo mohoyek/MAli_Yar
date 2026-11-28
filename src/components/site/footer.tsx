@@ -2,77 +2,80 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
+import type { Tool } from "@/components/site/home";
+import { SITE, phoneHref } from "@/lib/site-config";
 
-const footerCols = [
+/** مقصد هر لینک فوتر: باز کردن یکی از ابزارهای داخلی یا اسکرول به بخش صفحه اصلی */
+export type FooterDest = { tool?: Tool; section?: string };
+
+/**
+ * هر لینک فوتر یا به مقصد واقعی متصل است (dest) یا هنوز صفحه‌ای ندارد (soon)
+ * و با نشان «به‌زودی» به‌صورت غیرفعال نمایش داده می‌شود.
+ */
+type FooterLink =
+  | { label: string; dest: FooterDest }
+  | { label: string; soon: true };
+
+const footerCols: { title: string; links: FooterLink[] }[] = [
   {
     title: "ابزارهای محاسبه",
     links: [
-      "همه ابزارها",
-      "محاسبه حقوق و دستمزد",
-      "محاسبه مالیات مشاغل",
-      "حق بیمه تأمین اجتماعی",
-      "جرایم مالیاتی",
-      "مالیات سوداگری",
-      "مالیات ارث",
+      { label: "همه ابزارها", dest: { section: "tools" } },
+      { label: "شبیه‌ساز اظهارنامه عملکرد و ارزش افزوده", dest: { tool: "declaration" } },
+      { label: "مقایسه مالیات عملکرد و ماده ۱۰۰", dest: { tool: "compare" } },
+      { label: "محاسبه مالیات حقوق", dest: { tool: "salary-tax" } },
+      { label: "محاسبه حقوق و دستمزد", dest: { tool: "payroll" } },
+      { label: "راس‌گیری چک", dest: { tool: "check-due" } },
     ],
   },
   {
     title: "جدول‌ها و کدها",
     links: [
-      "همه جدول‌ها",
-      "شناسه کالا و خدمات",
-      "اینتاکد",
-      "کد آیسیک",
-      "ارقام دستمزد سالانه",
-      "ارقام سالانه مالیات",
-      "دیکشنری مالیاتی",
+      { label: "همه جدول‌ها و کدها", dest: { section: "laws" } },
+      { label: "جستجوی اینتاکد (شناسه کالا و خدمات)", dest: { tool: "intacode" } },
+      { label: "کد آیسیک", soon: true },
+      { label: "جدول ارتکاز و ضرایب مالیاتی", dest: { tool: "laws", section: "codes" } },
+      { label: "ارقام دستمزد سالانه", dest: { tool: "laws", section: "annual-figures" } },
+      { label: "ارقام سالانه مالیات", dest: { tool: "laws", section: "annual-figures" } },
+      { label: "دیکشنری مالیاتی", soon: true },
     ],
   },
   {
     title: "قوانین و بخشنامه‌ها",
     links: [
-      "همه قوانین",
-      "قانون مالیات‌های مستقیم",
-      "قانون ارزش افزوده",
-      "قانون سامانه مودیان",
-      "قانون سوداگری",
-      "بخشنامه‌های مالیاتی",
-    ],
-  },
-  {
-    title: "آموزش و آزمون",
-    links: [
-      "وبلاگ و مقالات",
-      "صفحات راهنما",
-      "دوره‌های آموزشی",
-      "کتاب‌های مالیاتی",
-      "آزمون مشاوران رسمی",
-      "آزمون حسابدار رسمی",
-      "آزمون کانون وکلا",
+      { label: "همه قوانین", dest: { tool: "laws" } },
+      { label: "قانون مالیات‌های مستقیم", dest: { tool: "laws", section: "tax-laws" } },
+      { label: "قانون مالیات بر ارزش افزوده", dest: { tool: "laws", section: "tax-laws" } },
+      { label: "قانون سامانه مودیان", dest: { tool: "laws", section: "tax-laws" } },
+      { label: "قانون کار و تأمین اجتماعی", dest: { tool: "laws", section: "labor-laws" } },
+      { label: "جرایم مالیاتی", dest: { tool: "laws", section: "tax-laws" } },
+      { label: "قانون سوداگری و مالیات ارث", soon: true },
+      { label: "بخشنامه‌های مالیاتی", soon: true },
     ],
   },
   {
     title: "خدمات و پشتیبانی",
     links: [
-      "هوش مصنوعی امین تراز",
-      "اشتراک مالی‌پلاس",
-      "خدمات مالیاتی",
-      "مشاوره مالیاتی",
-      "وکیل مالیاتی",
-      "دادرسی مالیاتی",
-      "درباره امین تراز حساب",
-      "پشتیبانی",
+      { label: "خدمات مالیاتی و حسابداری", dest: { section: "services" } },
+      { label: "مشاوره مالیاتی", dest: { section: "services" } },
+      { label: "وکیل و دادرس مالیاتی", dest: { section: "services" } },
+      { label: "خدمات بیمه تأمین اجتماعی", dest: { section: "services" } },
+      { label: "درباره امین تراز حساب", dest: { section: "about" } },
+      { label: "سوالات متداول", dest: { section: "faq" } },
+      { label: "تماس و پشتیبانی", dest: { section: "contact" } },
     ],
   },
 ];
 
-export function Footer() {
+export function Footer({ onNavigate }: { onNavigate: (dest: FooterDest) => void }) {
+  const c = SITE.contact;
   const items = [
-    { label: "آدرس", value: "تهران – بلوار اصلی، پلاک ۱۲۳ – جهت حضور فقط با هماهنگی قبلی" },
-    { label: "ایمیل", value: "info@amintaraz.ir" },
-    { label: "تماس", value: "۰۲۱-۰۰۰۰۰۰۰۰" },
-    { label: "ساعات کاری", value: "۸ صبح الی ۱۷:۳۰" },
+    ...(c.address ? [{ label: "آدرس", value: c.address }] : []),
+    ...(c.email ? [{ label: "ایمیل", value: c.email }] : []),
+    ...(c.phoneDisplay ? [{ label: "تماس", value: c.phoneDisplay }] : []),
+    ...(c.hours ? [{ label: "ساعات کاری", value: c.hours }] : []),
   ];
+
   return (
     <footer className="mt-12 bg-stone-900 text-stone-300 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12">
@@ -89,26 +92,37 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {footerCols.map((col) => (
             <div key={col.title}>
               <h3 className="text-white font-bold text-sm mb-3">{col.title}</h3>
               <ul className="space-y-2.5">
-                {col.links.map((l) => (
-                  <li key={l}>
-                    <a
-                      href="#"
-                      className="text-xs text-stone-400 hover:text-teal-400 transition-colors"
-                    >
-                      {l}
-                    </a>
-                  </li>
-                ))}
+                {col.links.map((l) =>
+                  "dest" in l ? (
+                    <li key={l.label}>
+                      <button
+                        onClick={() => onNavigate(l.dest)}
+                        className="text-xs text-stone-400 hover:text-teal-400 transition-colors text-right"
+                      >
+                        {l.label}
+                      </button>
+                    </li>
+                  ) : (
+                    <li key={l.label} aria-disabled="true">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-stone-500 cursor-not-allowed">
+                        {l.label}
+                        <span className="rounded-full bg-stone-800 px-1.5 py-px text-[9px] font-medium leading-4 text-stone-400">
+                          به‌زودی
+                        </span>
+                      </span>
+                    </li>
+                  )
+                )}
               </ul>
             </div>
           ))}
 
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+          <div className="col-span-2 md:col-span-2 lg:col-span-1">
             <h3 className="text-white font-bold text-sm mb-3">درباره امین تراز حساب</h3>
             <p className="text-xs text-stone-400 leading-7">
               امین تراز حساب مرجعی کاربردی در حوزه مالیات و حسابداری برای فارسی‌زبانان
@@ -126,12 +140,18 @@ export function Footer() {
             © {new Date().getFullYear()} امین تراز حساب — تمامی حقوق مادی و معنوی محفوظ است.
           </p>
           <div className="flex items-center gap-4 text-xs">
-            <a href="#" className="text-stone-400 hover:text-teal-400 underline">
+            <button
+              onClick={() => onNavigate({ tool: "laws" })}
+              className="text-stone-400 hover:text-teal-400 underline transition-colors"
+            >
               قوانین و مقررات
-            </a>
-            <a href="#" className="text-stone-400 hover:text-teal-400 underline">
-              تازه‌های سایت
-            </a>
+            </button>
+            <button
+              onClick={() => onNavigate({ section: "faq" })}
+              className="text-stone-400 hover:text-teal-400 underline transition-colors"
+            >
+              سوالات متداول
+            </button>
           </div>
         </div>
       </div>
@@ -159,12 +179,13 @@ export function FloatingButtons() {
           <ArrowUp className="h-5 w-5" />
         </button>
       )}
-      <button
+      <a
+        href={phoneHref || `mailto:${SITE.contact.email}`}
         className="fixed bottom-5 right-5 z-50 grid place-items-center h-14 w-14 rounded-full bg-teal-600 text-white shadow-xl hover:bg-teal-700 hover:scale-105 transition-all"
-        aria-label="پشتیبانی"
+        aria-label="پشتیبانی و تماس"
       >
         <MessageCircle className="h-6 w-6" />
-      </button>
+      </a>
     </>
   );
 }

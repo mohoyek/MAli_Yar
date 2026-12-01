@@ -146,12 +146,6 @@ function parseMoney(raw: string): number {
   return digits ? parseInt(digits, 10) : 0;
 }
 
-function formatMoneyInput(raw: string): string {
-  const n = parseMoney(raw);
-  return n ? new Intl.NumberFormat("en-US").format(n) : "";
-}
-// noqa: formatMoneyInput نگه داشته شد برای سازگاری احتمالی؛ فروش/هزینه اکنون از MoneyInput استفاده می‌کنند.
-
 type BracketResult = { b15: number; b20: number; b25: number; total: number };
 
 function progressiveTax(income: number, b1: number, b2: number): BracketResult {

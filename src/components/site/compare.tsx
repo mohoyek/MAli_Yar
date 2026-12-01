@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MoneyInput } from "@/components/site/money-input";
 import {
   Select,
   SelectContent,
@@ -149,6 +150,7 @@ function formatMoneyInput(raw: string): string {
   const n = parseMoney(raw);
   return n ? new Intl.NumberFormat("en-US").format(n) : "";
 }
+// noqa: formatMoneyInput نگه داشته شد برای سازگاری احتمالی؛ فروش/هزینه اکنون از MoneyInput استفاده می‌کنند.
 
 type BracketResult = { b15: number; b20: number; b25: number; total: number };
 
@@ -454,24 +456,22 @@ export function CompareCalculator({ onGoHub }: { onGoHub: () => void }) {
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <Field label="فروش دوره (ریال)" required>
-                <Input
-                  dir="ltr"
-                  inputMode="numeric"
-                  placeholder="0"
+                <MoneyInput
                   value={sales}
-                  onChange={(e) => setSales(formatMoneyInput(e.target.value))}
+                  onChange={setSales}
+                  placeholder="۰"
                   className="text-left h-11"
+                  ariaLabel="فروش دوره به ریال"
                 />
               </Field>
 
               <Field label="هزینه و استهلاک (ریال)" required>
-                <Input
-                  dir="ltr"
-                  inputMode="numeric"
-                  placeholder="0"
+                <MoneyInput
                   value={expense}
-                  onChange={(e) => setExpense(formatMoneyInput(e.target.value))}
+                  onChange={setExpense}
+                  placeholder="۰"
                   className="text-left h-11"
+                  ariaLabel="هزینه و استهلاک به ریال"
                 />
               </Field>
 

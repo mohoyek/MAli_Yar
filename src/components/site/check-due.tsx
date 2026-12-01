@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MoneyInput } from "@/components/site/money-input";
 import { Badge } from "@/components/ui/badge";
 import {
   Accordion,
@@ -174,12 +175,12 @@ export function CheckDueCalculator({ onGoHome }: { onGoHome: () => void }) {
                 const invalid = r.amount || r.date ? isNaN(p.dn) || p.amount <= 0 : false;
                 return (
                   <div key={r.id} className="grid grid-cols-1 md:grid-cols-[1fr_220px_44px] gap-2 md:gap-3 items-center">
-                    <Input
-                      inputMode="numeric"
+                    <MoneyInput
                       value={r.amount}
-                      onChange={(e) => update(r.id, "amount", e.target.value)}
+                      onChange={(v) => update(r.id, "amount", v)}
                       placeholder="مبلغ به ریال"
                       className="h-11"
+                      ariaLabel="مبلغ چک به ریال"
                     />
                     <Input
                       value={r.date}

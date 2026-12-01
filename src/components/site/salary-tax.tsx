@@ -9,7 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { MoneyInput } from "@/components/site/money-input";
 import {
   Select,
   SelectContent,
@@ -156,12 +156,12 @@ export function SalaryTaxCalculator({ onGoHome }: { onGoHome: () => void }) {
                 <label className="block text-sm font-medium text-stone-700 mb-2">
                   حقوق ماهانه (ریال)
                 </label>
-                <Input
-                  inputMode="numeric"
+                <MoneyInput
                   value={income}
-                  onChange={(e) => setIncome(e.target.value)}
+                  onChange={setIncome}
                   placeholder="مثلاً ۱٬۲۰۰٬۰۰۰٬۰۰۰"
                   className="h-11 text-base"
+                  ariaLabel="حقوق ماهانه به ریال"
                 />
               </div>
               <div>

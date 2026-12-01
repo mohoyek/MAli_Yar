@@ -313,12 +313,28 @@ const LABOR_LAW_GROUPS: LawGroup[] = [
 ];
 
 const MIN_WAGE_1405: RateRow[] = [
-  { label: "حداقل دستمزد ماهانه", value: "۷٬۱۷۹٬۴۷۸ تومان", note: "(۷۱٬۷۹۴٬۷۸۰ ریال)" },
-  { label: "حداقل دستمزد روزانه", value: "۲۳۹٬۳۱۶ تومان", note: "(۲٬۳۹۳٬۱۶۰ ریال)" },
-  { label: "بن کارگری", value: "۹۰۰٬۰۰۰ تومان", note: "(۹٬۰۰۰٬۰۰۰ ریال) ماهانه" },
-  { label: "حق مسکن", value: "۹۰۰٬۰۰۰ تومان", note: "(۹٬۰۰۰٬۰۰۰ ریال) ماهانه" },
-  { label: "پایه سنوات", value: "۷۰٬۰۰۰ تومان", note: "(۷۰۰٬۰۰۰ ریال) به ازای هر روز کارکرد → ماهانه حدود ۲٬۱۰۰٬۰۰۰ تومان" },
-  { label: "حق اولاد", value: "۳ برابر حداقل دستمزد روزانه", note: "به ازای هر فرزند، با شرط مأخذ" },
+  { label: "حداقل دستمزد روزانه", value: "۵۵۴٬۱۸۵ تومان", note: "(۵٬۵۴۱٬۸۵۰ ریال)" },
+  { label: "حداقل دستمزد ماهانه (۳۱ روز)", value: "۱۷٬۱۷۹٬۷۳۵ تومان", note: "(۱۷۱٬۷۹۷٬۳۵۰ ریال)" },
+  { label: "بن کارگری", value: "۲٬۲۰۰٬۰۰۰ تومان", note: "(۲۲٬۰۰۰٬۰۰۰ ریال) ماهانه" },
+  { label: "حق مسکن", value: "۳٬۰۰۰٬۰۰۰ تومان", note: "(۳۰٬۰۰۰٬۰۰۰ ریال) ماهانه" },
+  { label: "حق تاهل", value: "۵۰۰٬۰۰۰ تومان", note: "(۵٬۰۰۰٬۰۰۰ ریال) ماهانه — کارگر متأهل" },
+  { label: "پایه سنوات روزانه", value: "۱۶٬۶۶۷ تومان", note: "(۱۶۶٬۶۶۷ ریال) به ازای هر سال سابقه — جدول زیر را ببینید" },
+  { label: "حق اولاد", value: "۳ برابر حداقل دستمزد روزانه", note: "≈ ۱٬۶۶۲٬۵۵۵ تومان در ماه به ازای هر فرزند — معاف از بیمه" },
+];
+
+/**
+ * جدول پایه سنوات تجمیعی ۱۴۰۵ — تقریبی.
+ * پایه سنوات روزانه ۱۴۰۵ = ۱۶۶٬۶۶۷ ریال به ازای هر سال سابقه.
+ * ماهانه (۳۱ روزه) = سال سابقه × ۱۶۶٬۶۶۷ × ۳۱.
+ * نکته: محاسبه‌ی دقیق پایه سنوات تجمیعی سال‌به‌سال بر اساس بخشنامه‌های مزد هر سال از
+ * زمان استخدام انجام می‌شود؛ این جدول نرخ جاری ۱۴۰۵ را برای تمام سال‌ها به‌کار می‌برد.
+ */
+const SANAVAT_1405: RateRow[] = [
+  { label: "۱ سال سابقه", value: "۵٬۱۶۶٬۶۷۷ ریال", note: "≈ ۵۱۷ هزار تومان در ماه" },
+  { label: "۵ سال سابقه", value: "۲۵٬۸۳۳٬۳۸۵ ریال", note: "≈ ۲.۵۸ میلیون تومان در ماه" },
+  { label: "۱۰ سال سابقه", value: "۵۱٬۶۶۶٬۷۷۰ ریال", note: "≈ ۵.۱۷ میلیون تومان در ماه" },
+  { label: "۲۰ سال سابقه", value: "۱۰۳٬۳۳۳٬۵۴۰ ریال", note: "≈ ۱۰.۳۳ میلیون تومان در ماه" },
+  { label: "۳۰ سال سابقه", value: "۱۵۵٬۰۰۰٬۳۱۰ ریال", note: "≈ ۱۵.۵ میلیون تومان در ماه" },
 ];
 
 /* --- کدها و شناسه‌ها --- */
@@ -689,6 +705,34 @@ function LaborLawsContent() {
         </div>
         <div className="divide-y divide-stone-100">
           {MIN_WAGE_1405.map((row, i) => (
+            <div key={i} className="px-5 py-3 flex items-center justify-between gap-4 hover:bg-stone-50/40">
+              <div className="flex-1">
+                <div className="text-sm text-stone-800">{row.label}</div>
+                {row.note && <div className="text-[10px] text-stone-500 mt-0.5">{row.note}</div>}
+              </div>
+              <span className="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold tabular-nums border border-teal-100 whitespace-nowrap">
+                {row.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* جدول پایه سنوات تجمیعی ۱۴۰۵ */}
+      <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div className="px-5 py-4 border-b border-stone-100 bg-teal-50/40">
+          <h2 className="font-bold text-stone-900 text-base flex items-center gap-2">
+            <CalendarDays className="h-5 w-5 text-teal-600" />
+            جدول پایه سنوات تجمیعی ۱۴۰۵ (بر اساس سال سابقه)
+          </h2>
+          <p className="text-xs text-stone-500 mt-1 leading-6">
+            پایه سنوات روزانه ۱۴۰۵ برابر ۱۶۶٬۶۶۷ ریال به ازای هر سال سابقه است.
+            ماهانه = سال سابقه × ۱۶۶٬۶۶۷ × روزهای ماه (۳۱ روز). این جدول تقریبی است؛
+            محاسبه‌ی دقیق تجمیعی سال‌به‌سال با بخشنامه‌های مزد هر سال انجام می‌شود.
+          </p>
+        </div>
+        <div className="divide-y divide-stone-100">
+          {SANAVAT_1405.map((row, i) => (
             <div key={i} className="px-5 py-3 flex items-center justify-between gap-4 hover:bg-stone-50/40">
               <div className="flex-1">
                 <div className="text-sm text-stone-800">{row.label}</div>

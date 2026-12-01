@@ -79,6 +79,7 @@ export default function Page() {
           <LawsView
             initialSection={lawsSection as "tax-laws" | "labor-laws" | "codes" | "annual-figures"}
             onGoHome={() => goHome()}
+            onOpenTool={openTool}
           />
         )}
       </main>

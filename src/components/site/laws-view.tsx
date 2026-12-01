@@ -29,12 +29,27 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { faNum, faPercent } from "@/lib/format";
+import type { Tool } from "@/components/site/home";
 
 /* -------------------------------------------------------------------------- */
 /*  انواع                                                                       */
 /* -------------------------------------------------------------------------- */
 
 export type LawsSection = "tax-laws" | "labor-laws" | "codes" | "annual-figures";
+
+/** یک کد یا شناسه با محتوای راهنمای کامل */
+type CodeType = {
+  title: string;
+  desc: string;
+  structure: string;
+  useCase: string;
+  color: "teal" | "amber" | "rose" | "blue" | "violet";
+  /** بخش‌های راهنمای کامل که در صفحه‌ی جزئیات نمایش داده می‌شوند */
+  detail: { heading: string; body: string[] }[];
+  /** ابزار داخلی مرتبط (اختیاری) — مثلاً اینتاکد → جدول اینتاکد */
+  relatedTool?: Tool;
+  relatedToolLabel?: string;
+};
 
 type LawEntry = {
   article: string;
@@ -339,20 +354,89 @@ const SANAVAT_1405: RateRow[] = [
 
 /* --- کدها و شناسه‌ها --- */
 
-const CODE_TYPES = [
+const CODE_TYPES: CodeType[] = [
   {
     title: "شناسه کالا و خدمات",
     desc: "کد یکتای اختصاص‌یافته به هر کالا یا خدمت برای استفاده در فاکتورهای الکترونیکی سامانه مودیان.",
     structure: "۱۴ رقمی، دارای الگوریتم کنترل اعتبار",
     useCase: "الزامی در همه‌ی فاکتورهای الکترونیکی، استعلام از پایگاه اینتاکد",
     color: "teal",
+    detail: [
+      {
+        heading: "تعریف و هدف",
+        body: [
+          "شناسه کالا و خدمات (INTACODE) یک کد ۱۴ رقمی یکتاست که به هر کالا یا خدمت در پایگاه ملی شناسه‌گذاری اختصاص می‌یابد و مبنای صدور فاکتور الکترونیکی در سامانه مودیان است.",
+          "هدف از این شناسه، یکسان‌سازی شناسایی کالا و خدمات در تمام تراکنش‌های مالیاتی و ایجاد زبان مشترک میان مودیان، سازمان امور مالیاتی و سایر نهادهاست تا رسیدگی و تطبیق فاکتورها خودکار و دقیق انجام شود.",
+        ],
+      },
+      {
+        heading: "ساختار کد",
+        body: [
+          "کد از ۱۴ رقم پیوسته تشکیل می‌شود؛ ارقام ابتدایی گروه و زیرگروه کالا/خدمت را مشخص می‌کنند و رقم پایانی برای کنترل اعتبار (checksum) به‌کار می‌رود تا از خطای تایپی جلوگیری شود.",
+          "در ساختار این کد، کالا (تولیدی و بازرگانی) و خدمت از هم تفکیک شده‌اند تا هر قلم فاکتور به‌طور دقیق قابل شناسایی باشد.",
+        ],
+      },
+      {
+        heading: "نحوه دریافت و استعلام",
+        body: [
+          "شناسه از پایگاه ملی شناسه کالا و خدمات به نشانی kalaid.tax.gov.ir یا پایگاه اینتاکد (intamedia.ir) با جستجوی نام یا کلیدواژه قابل استعلام است.",
+          "تولیدکنندگان و ارائه‌دهندگان خدمات باید شناسه‌ی دقیق کالا یا خدمت خود را پیش از صدور فاکتور پیدا کرده و در سامانه مودیان به‌کار ببرند.",
+          "اگر کالا یا خدمتی در پایگاه موجود نبود، از طریق مرکز ملی شماره‌گذاری کالا و خدمات (nncgs1.com) می‌توان درخواست صدور شناسه جدید ثبت کرد.",
+        ],
+      },
+      {
+        heading: "الزام و کاربرد",
+        body: [
+          "طبق قانون سامانه مودیان، درج شناسه کالا و خدمات در همه‌ی فاکتورهای الکترونیکی (نوع اول و دوم) الزامی است؛ بدون شناسه معتبر، فاکتور در سامانه مودیان پذیرفته نمی‌شود و در رسیدگی مالیاتی قابل استناد نیست.",
+          "این شناسه در اظهارنامه ارزش افزوده، گزارش‌های فروش، و تطبیق تراکنش‌ها با سامانه مالیاتی نیز کاربرد دارد.",
+        ],
+      },
+      {
+        heading: "نکات عملی",
+        body: [
+          "استفاده از شناسه‌ی نزدیک اما نادرست ممکن است در رسیدگی رد شود؛ همیشه دقیق‌ترین شناسه متناسب با کالا یا خدمت واقعی را انتخاب کنید.",
+          "شناسه کالا و خدمات با GTIN (کد بین‌المللی GS1) و با کدینگ حسابداری داخلی متفاوت است؛ اشتباه‌گرفتن این‌ها باعث خطا در فاکتور می‌شود.",
+        ],
+      },
+    ],
   },
   {
     title: "جدول ارتکاز (ضریب مالیاتی)",
-    desc: "جدولی از نرخ‌های مالیاتی مخصوص کالاها و خدمات خاص که در فاکتور اعمال می‌شود.",
-    structure: "نرخ‌های مختلف از ۱٪ تا ۳٪ بسته به نوع کالا",
-    useCase: "موارد خاص: کالاهای فرهنگی، بانکی، خدمات پشتیبانی فنی، تجهیزات خاص",
+    desc: "جدولی از نرخ‌های مالیاتی مخصوص کالاها و خدمات خاص که در فاکتور به‌جای نرخ استاندارد اعمال می‌شود.",
+    structure: "نرخ‌های مختلف از ۱٪ تا نرخ‌های بالاتر بسته به نوع کالا",
+    useCase: "موارد خاص: کالاهای اساسی، بانکی، دخانیات، نوشابه، تجهیزات خاص",
     color: "amber",
+    detail: [
+      {
+        heading: "تعریف",
+        body: [
+          "جدول ارتکاز، فهرستی از ضرایب مالیاتی خاص برای کالاها و خدمات مشخص است که نرخی متفاوت از نرخ استاندارد مالیات بر ارزش افزوده دارند.",
+          "این جدول در فاکتور الکترونیکی به‌کار می‌رود؛ ضریب هر قلم به‌جای نرخ استاندارد، مبلغ مالیات آن قلم را تعیین می‌کند.",
+        ],
+      },
+      {
+        heading: "نرخ‌ها و دامنه",
+        body: [
+          "نرخ استاندارد مالیات بر ارزش افزوده در حال حاضر حدود ۹ تا ۱۰ درصد است؛ ولی کالاهای خاص در جدول ارتکاز نرخ‌های متفاوتی دارند.",
+          "کالاهای اساسی مانند گندم، برنج، دانه‌های روغنی، روغن خام، قند و شکر و گوشت قرمز نرخ پایینی (حدود ۱٪) دارند.",
+          "کالاهای خاص مانند دخانیات، نوشابه‌های قندی و فرآورده‌های نفتی نرخ‌های بالاتری دارند که در فهرست نرخ‌های خاص مالیات بر ارزش افزوده (ماده ۲۶ قانون دائمی) آمده است.",
+        ],
+      },
+      {
+        heading: "کاربرد در فاکتور",
+        body: [
+          "هنگام صدور فاکتور الکترونیکی، ضریب ارتکاز کالا بر اساس شناسه کالا و خدمات شناسایی می‌شود و مودی باید مالیات هر قلم را بر اساس همان ضریب محاسبه و درج کند.",
+          "برای کالاهای معاف از مالیات بر ارزش افزوده، ضریب صفر اعمال می‌شود.",
+        ],
+      },
+      {
+        heading: "نکات",
+        body: [
+          "ارتکاز با ضریب سود فعالیت (اینتاکد و تبصره ۱۰۰) متفاوت است؛ ارتکاز مربوط به مالیات بر ارزش افزوده است، در حالی که ضریب سود فعالیت مبنای محاسبه مالیات مقطوع عملکرد است.",
+          "برای کالاهای چندمنظوره، ضریب متناسب با کاربرد اصلی کالا در فاکتور انتخاب می‌شود.",
+        ],
+      },
+    ],
   },
   {
     title: "اینتاکد (کد فعالیت اقتصادی)",
@@ -360,13 +444,82 @@ const CODE_TYPES = [
     structure: "۷ رقمی، بخش‌بندی: تولید (۱XX)، بازرگانی (۲XX)، خدمات (۳XX)",
     useCase: "محاسبه مالیات مقطوع تبصره ۱۰۰، طبقه‌بندی مشاغل",
     color: "teal",
+    relatedTool: "intacode",
+    relatedToolLabel: "مشاهده جدول اینتاکد و ضرایب سود فعالیت",
+    detail: [
+      {
+        heading: "تعریف",
+        body: [
+          "اینتاکد، کد ۷ رقمی است که سازمان امور مالیاتی به هر نوع فعالیت اقتصادی اختصاص می‌دهد و همراه با ضریب سود فعالیت در طبقه‌بندی مشاغل به‌کار می‌رود.",
+          "این کد مبنای محاسبه مالیات مقطوع تبصره ۱۰۰ برای مودیانی است که دفاتر رسمی قانونی ندارند و درآمدشان به‌صورت مقطوع برآورد می‌شود.",
+        ],
+      },
+      {
+        heading: "ساختار",
+        body: [
+          "کد ۷ رقمی است؛ رقم اول نوع فعالیت را مشخص می‌کند: تولید (۱)، بازرگانی (۲)، خدمات (۳) و سایر بخش‌ها.",
+          "هر کد با یک ضریب سود فعالیت (درصد) همراه است که نشان‌دهنده‌ی حاشیه سود فرضی آن فعالیت نزد سازمان مالیاتی است.",
+        ],
+      },
+      {
+        heading: "کاربرد در محاسبه مالیات",
+        body: [
+          "در تبصره ۱۰۰: درآمد مشمول = فروش × ضریب سود فعالیت، و سپس این مبلغ طبق پله‌های ماده ۱۳۱ به مالیات تبدیل می‌شود.",
+          "انتخاب کد دقیق فعالیت در اظهارنامه عملکرد و پرونده مالیاتی مودی اهمیت کلیدی دارد؛ کد نادرست باعث محاسبه نادرست ضریب سود و مالیات می‌شود.",
+          "این کد همچنین در طبقه‌بندی مشاغل و ارزیابی پرونده‌های مالیاتی به‌کار می‌رود.",
+        ],
+      },
+      {
+        heading: "نکات",
+        body: [
+          "مودی با گردش مالی بالا (مازاد بر سقف تبصره ۱۰۰) باید اظهارنامه عملکرد واقعی تسلیم کند؛ در آن حالت اینتاکد صرفاً برای طبقه‌بندی استفاده می‌شود و مبنای مقطوع نیست.",
+          "یک مودی ممکن است چند فعالیت داشته باشد و باید ضریب سود هر کدام را جداگانه اعمال کند.",
+        ],
+      },
+      {
+        heading: "ابزار مرتبط",
+        body: [
+          "برای جستجوی عملی اینتاکد و مشاهده ضرایب سود فعالیت، از ابزار «جدول اینتاکد و ضرایب سود فعالیت» در بخش ابزارهای رایگان سایت استفاده کنید.",
+        ],
+      },
+    ],
   },
   {
     title: "کدینگ حسابداری",
     desc: "سیستم طبقه‌بندی حساب‌های حسابداری استاندارد ایران برای ثبت یکپارچه عملیات مالی.",
     structure: "۲ رقمی برای کلاس، تا ۸ رقم برای حساب تفصیلی",
-    useCase: "ارائه صورتهای مالی استاندارد، گزارش‌های مالیاتی",
+    useCase: "ارائه صورت‌های مالی استاندارد، گزارش‌های مالیاتی",
     color: "rose",
+    detail: [
+      {
+        heading: "تعریف",
+        body: [
+          "کدینگ حسابداری، سیستم استاندارد طبقه‌بندی حساب‌های شرکت‌هاست که ثبت یکپارچه عملیات مالی را ممکن می‌کند و صورت‌های مالی استاندارد تولید می‌دهد.",
+          "در ایران، استاندارد کدینگ حسابداری توسط سازمان حسابرسی تعیین و برای تهیه صورت‌های مالی استاندارد الزامی است.",
+        ],
+      },
+      {
+        heading: "ساختار",
+        body: [
+          "کلاس‌های اصلی ۲ رقمی هستند: دارایی، بدهی، سرمایه، درآمد و هزینه.",
+          "هر کلاس به میان‌گروه و سپس حساب تفصیلی گسترش می‌یابد و کد نهایی می‌تواند تا ۸ رقم (یا بیشتر در برخی نرم‌افزارها) باشد.",
+        ],
+      },
+      {
+        heading: "کاربرد",
+        body: [
+          "ثبت اسناد حسابداری، تهیه ترازنامه و صورت سود و زیان، و تولید گزارش‌های مالیاتی استاندارد.",
+          "تطبیق با الزامات سازمان بورس برای شرکت‌های بورسی و سازمان حسابرسی برای صورت‌های مالی حسابرسی‌شده.",
+        ],
+      },
+      {
+        heading: "نکات",
+        body: [
+          "کدینگ استاندارد در صورت‌های مالی استاندارد الزامی است؛ نرم‌افزارهای حسابداری مختلف ممکن است کدینگ اختصاصی داشته باشند که باید به استاندارد نگاشت شود.",
+          "کدینگ حسابداری با شناسه کالا و خدمات و با کد اقتصادی متفاوت است و در فاکتورهای الکترونیکی به‌طور مستقیم استفاده نمی‌شود.",
+        ],
+      },
+    ],
   },
   {
     title: "شناسه ملی",
@@ -374,6 +527,37 @@ const CODE_TYPES = [
     structure: "۱۱ رقم (حقوقی) / ۱۰ رقم (حقیقی)",
     useCase: "تمامی قراردادها، اظهارنامه‌ها، فاکتورها، تراکنش‌های بانکی",
     color: "blue",
+    detail: [
+      {
+        heading: "تعریف",
+        body: [
+          "شناسه ملی، شناسه یکتای اشخاص (حقیقی و حقوقی) است که توسط سازمان ثبت شرکت‌ها صادر می‌شود و در تمام تراکنش‌های رسمی و دولتی به‌کار می‌رود.",
+          "این شناسه مبنای احراز هویت اشخاص در سامانه‌های مالیاتی، بانکی، بیمه و ثبت است.",
+        ],
+      },
+      {
+        heading: "ساختار",
+        body: [
+          "اشخاص حقوقی: شناسه ملی ۱۱ رقمی.",
+          "اشخاص حقیقی: شناسه ملی ۱۰ رقمی (همان کد ملی).",
+          "رقم پایانی در هر دو حالت برای کنترل اعتبار (checksum) به‌کار می‌رود.",
+        ],
+      },
+      {
+        heading: "کاربرد",
+        body: [
+          "درج در قراردادها، اظهارنامه‌های مالیاتی، فاکتورها، تراکنش‌های بانکی و سامانه مودیان.",
+          "استعلام وضعیت اشخاص در سامانه‌های دولتی و احراز هویت الکترونیکی.",
+        ],
+      },
+      {
+        heading: "نکات",
+        body: [
+          "درج شناسه ملی خریدار و فروشنده در فاکتور الکترونیکی الزامی است.",
+          "اشخاص حقوقی باید شناسه ملی ۱۱ رقمی و کد اقتصادی ۱۲ رقمی را همزمان داشته باشند؛ این دو متفاوت‌اند و جایگزین هم نیستند.",
+        ],
+      },
+    ],
   },
   {
     title: "کد اقتصادی",
@@ -381,6 +565,45 @@ const CODE_TYPES = [
     structure: "۱۲ رقمی، الزامی برای فعالان اقتصادی",
     useCase: "استعلام وضعیت مالیاتی، صدور فاکتور، اظهارنامه عملکرد",
     color: "violet",
+    detail: [
+      {
+        heading: "تعریف",
+        body: [
+          "کد اقتصادی، کد ۱۲ رقمی است که توسط سازمان امور مالیاتی به فعالان اقتصادی اختصاص می‌یابد و نشان‌دهنده‌ی ثبت‌نام مودی در نظام مالیاتی است.",
+          "این کد شرط لازم برای فعالیت اقتصادی رسمی، صدور فاکتور و تسلیم اظهارنامه است.",
+        ],
+      },
+      {
+        heading: "ساختار",
+        body: [
+          "کد ۱۲ رقمی است که به‌طور کلی ترکیبی از کد شهرستان محل ثبت‌نام، نوع شخص و شماره پرونده مالیاتی مودی است.",
+          "این کد یکتاست و در تمام مراحل عمر مالیاتی مودی ثابت می‌ماند.",
+        ],
+      },
+      {
+        heading: "نحوه دریافت",
+        body: [
+          "پس از ثبت‌نام در سامانه امور مالیاتی و تکمیل فرم تسلیم، کد اقتصادی صادر می‌شود.",
+          "برای اشخاص حقوقی، پس از ثبت شرکت و دریافت شناسه ملی، درخواست کد اقتصادی در سازمان مالیاتی ثبت می‌شود.",
+        ],
+      },
+      {
+        heading: "کاربرد",
+        body: [
+          "صدور فاکتور الکترونیکی — درج کد اقتصادی خریدار و فروشنده در فاکتور الزامی است.",
+          "اظهارنامه عملکرد، اظهارنامه ارزش افزوده و سایر اظهارنامه‌های مالیاتی.",
+          "استعلام وضعیت مالیاتی، مفاصاحساب و انجام تراکنش‌های بانکی خاص.",
+        ],
+      },
+      {
+        heading: "نکات",
+        body: [
+          "کد اقتصادی با شناسه ملی متفاوت است؛ شخص حقوقی هر دو کد را همزمان دارد.",
+          "فعالیت اقتصادی بدون کد اقتصادی غیرمجاز است و پیگرد قانونی دارد.",
+          "در صورت تغییر نوع فعالیت یا نقل مکان، باید پرونده مالیاتی به‌روزرسانی شود ولی کد اقتصادی معمولاً ثابت می‌ماند.",
+        ],
+      },
+    ],
   },
 ];
 
@@ -440,9 +663,11 @@ const faqItems = [
 export function LawsView({
   initialSection = "tax-laws",
   onGoHome,
+  onOpenTool,
 }: {
   initialSection?: LawsSection;
   onGoHome: () => void;
+  onOpenTool?: (t: Tool, section?: string) => void;
 }) {
   const [section, setSection] = useState<LawsSection>(initialSection);
 
@@ -529,7 +754,7 @@ export function LawsView({
               <LaborLawsContent />
             </TabsContent>
             <TabsContent value="codes" className="space-y-6">
-              <CodesContent />
+              <CodesContent onOpenTool={onOpenTool} />
             </TabsContent>
             <TabsContent value="annual-figures" className="space-y-6">
               <AnnualFiguresContent />
@@ -761,7 +986,19 @@ function LaborLawsContent() {
 /*  تب سوم — کدها و شناسه‌ها                                                    */
 /* ========================================================================== */
 
-function CodesContent() {
+function CodesContent({ onOpenTool }: { onOpenTool?: (t: Tool, section?: string) => void }) {
+  const [selected, setSelected] = useState<number | null>(null);
+
+  if (selected !== null) {
+    return (
+      <CodeDetail
+        code={CODE_TYPES[selected]}
+        onBack={() => setSelected(null)}
+        onOpenTool={onOpenTool}
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="rounded-2xl bg-white border border-stone-200 p-5">
@@ -770,14 +1007,18 @@ function CodesContent() {
             <Barcode className="h-5 w-5" />
           </span>
           <p className="text-sm text-stone-600 leading-7">
-            در نظام مالیاتی و سامانه مودیان ایران، چند نوع کد و شناسه به‌طور همزمان استفاده می‌شوند. در ادامه ساختار و کاربرد هر یک توضیح داده شده است.
+            در نظام مالیاتی و سامانه مودیان ایران، چند نوع کد و شناسه به‌طور همزمان استفاده می‌شوند. برای مطالعه‌ی راهنمای کامل هر یک، روی کارت موردنظر کلیک کنید.
           </p>
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
-        {CODE_TYPES.map((c) => (
-          <div key={c.title} className="bg-white rounded-2xl border border-stone-200 p-5 hover:border-teal-300 hover:shadow-md transition-all">
+        {CODE_TYPES.map((c, i) => (
+          <button
+            key={c.title}
+            onClick={() => setSelected(i)}
+            className="text-right bg-white rounded-2xl border border-stone-200 p-5 hover:border-teal-300 hover:shadow-md transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
             <div className="flex items-start justify-between gap-2 mb-3">
               <h3 className="font-bold text-stone-900 text-sm">{c.title}</h3>
               <Badge className="bg-stone-100 text-stone-600 border-stone-200 hover:bg-stone-100 px-2 py-0.5 rounded-full text-[9px] font-bold whitespace-nowrap shrink-0">
@@ -795,7 +1036,10 @@ function CodesContent() {
                 <span className="text-stone-800">{c.useCase}</span>
               </div>
             </div>
-          </div>
+            <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-700">
+              مشاهده راهنمای کامل <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </button>
         ))}
       </div>
 
@@ -806,6 +1050,109 @@ function CodesContent() {
           { label: "سامانه مودیان", href: "https://www.ehdaie.tax.gov.ir" },
         ]}
       />
+    </div>
+  );
+}
+
+/* ========================================================================== */
+/*  صفحه‌ی جزئیات کد — راهنمای کامل یک کد/شناسه                                  */
+/* ========================================================================== */
+
+function CodeDetail({
+  code,
+  onBack,
+  onOpenTool,
+}: {
+  code: CodeType;
+  onBack: () => void;
+  onOpenTool?: (t: Tool, section?: string) => void;
+}) {
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 md:p-8">
+        <button
+          onClick={onBack}
+          className="text-sm text-stone-500 hover:text-teal-700 inline-flex items-center gap-1 mb-4 transition-colors"
+        >
+          <ArrowRight className="h-4 w-4" /> بازگشت به فهرست کدها
+        </button>
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="flex items-start gap-3">
+            <span className="grid place-items-center h-12 w-12 rounded-xl bg-teal-50 text-teal-700 shrink-0">
+              <Barcode className="h-6 w-6" />
+            </span>
+            <div>
+              <h2 className="text-xl md:text-2xl font-extrabold text-stone-900 leading-tight">
+                {code.title}
+              </h2>
+              <p className="mt-1 text-sm text-stone-600 leading-7 max-w-2xl">{code.desc}</p>
+            </div>
+          </div>
+          <Badge className="bg-stone-100 text-stone-600 border-stone-200 hover:bg-stone-100 px-3 py-1 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0">
+            {code.color === "teal" ? "الزامی" : code.color === "amber" ? "خاص" : code.color === "rose" ? "استاندارد" : "شناسایی"}
+          </Badge>
+        </div>
+
+        {/* خلاصه ساختار و کاربرد */}
+        <div className="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <div className="text-xs text-stone-500 mb-1">ساختار</div>
+            <div className="font-bold text-stone-900" dir="ltr">{code.structure}</div>
+          </div>
+          <div className="rounded-xl bg-stone-50 border border-stone-200 p-4">
+            <div className="text-xs text-stone-500 mb-1">کاربرد</div>
+            <div className="text-stone-800 leading-6">{code.useCase}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* بخش‌های راهنمای کامل */}
+      <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-stone-100 bg-teal-50/40">
+          <h3 className="font-bold text-stone-900 flex items-center gap-2">
+            <Info className="h-5 w-5 text-teal-600" /> راهنمای کامل
+          </h3>
+        </div>
+        <div className="divide-y divide-stone-100">
+          {code.detail.map((sec, i) => (
+            <div key={i} className="px-6 py-5">
+              <h4 className="font-bold text-stone-900 text-sm mb-2 flex items-center gap-2">
+                <span className="grid place-items-center h-6 w-6 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold shrink-0">
+                  {faNum(i + 1)}
+                </span>
+                {sec.heading}
+              </h4>
+              <div className="space-y-2.5 pr-8">
+                {sec.body.map((p, j) => (
+                  <p key={j} className="text-sm text-stone-600 leading-7">{p}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ابزار مرتبط */}
+      {code.relatedTool && code.relatedToolLabel && onOpenTool && (
+        <div className="bg-gradient-to-br from-teal-50 to-white rounded-2xl border border-teal-100 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="grid place-items-center h-10 w-10 rounded-xl bg-teal-600 text-white shrink-0">
+              <Calculator className="h-5 w-5" />
+            </span>
+            <div>
+              <div className="font-bold text-stone-900 text-sm">ابزار مرتبط</div>
+              <p className="text-xs text-stone-600 mt-0.5 leading-6">{code.relatedToolLabel}</p>
+            </div>
+          </div>
+          <Button
+            onClick={() => onOpenTool(code.relatedTool!)}
+            className="bg-teal-600 text-white hover:bg-teal-700 rounded-full shrink-0"
+            size="sm"
+          >
+            باز کردن ابزار <ArrowRight className="h-4 w-4 mr-1" />
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

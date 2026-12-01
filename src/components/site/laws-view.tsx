@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight,
   FileText,
@@ -429,6 +429,13 @@ export function LawsView({
   onGoHome: () => void;
 }) {
   const [section, setSection] = useState<LawsSection>(initialSection);
+
+  // هنگامی که کاربر از فوتر یا کارت‌ها لینکی به تب دیگری از قوانین می‌زند در حالی
+  // که LawsView هم‌اکنون مونت شده، مقدار initialSection تغییر می‌کند ولی
+  // useState فقط در مونت اول مقدار می‌گیرد؛ این effect تب فعال را با prop هماهنگ می‌کند.
+  useEffect(() => {
+    setSection(initialSection);
+  }, [initialSection]);
 
   return (
     <div className="min-h-screen">
